@@ -1,4 +1,6 @@
-
+body {
+    background-color: black;
+}
 .amin-footer {
     --gold: #bca568;
     --red: #f1262e;
@@ -13,6 +15,7 @@
     isolation: isolate;
 
 }
+
 
 /* Background texture */
 .amin-footer::before {
@@ -60,7 +63,7 @@
 
 /* Main footer layout */
 .footer-main {
-    min-height: 660px;
+    /* min-height: 660px; */
     display: grid;
     grid-template-columns: 1.15fr 1.15fr 1.15fr 1.8fr;
     direction: rtl;
@@ -69,6 +72,12 @@
     background-image: url("/images/Faint Industrial Valve Ring Overlay.png");
   background-repeat: no-repeat;
   background-size: contain;
+}
+
+@media (max-width: 1121px) {
+   .footer-main {
+    background-image: none;
+   } 
 }
 
 /* Columns */
@@ -225,6 +234,7 @@
     padding: 0 4.3%;
     position: relative;
     z-index: 2;
+    direction: rtl;
 }
 
 .footer-copyright {
@@ -435,3 +445,4 @@
         font-size: 14px;
     }
 }
+

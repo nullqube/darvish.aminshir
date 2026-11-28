@@ -150,7 +150,7 @@ This set of fonts are used in this project under the license: (.....)
 
 /* LOGO */
 
-.header-logo {
+/* .header-logo {
   width: 58px;
   height: 58px;
   flex-shrink: 0;
@@ -171,14 +171,76 @@ This set of fonts are used in this project under the license: (.....)
   width: 80%;
   height: 80%;
   object-fit: contain;
+} */
+
+.header-logo {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.16);
+
+  background: rgba(84, 68, 51, 0.13);
+}
+
+/* Liquid metal background */
+.header-logo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  border-radius: inherit;
+
+  background:
+    url("/images/background.webp")
+    center 35% / cover;
+
+  filter: blur(8px);
+
+  pointer-events: none;
+}
+
+/* Glass overlay */
+.header-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  border-radius: inherit;
+
+  background: rgba(25, 22, 19, 0.35);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  pointer-events: none;
+}
+
+.header-logo img {
+  position: relative;
+  z-index: 2;
+
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
 }
 
 /* NAVIGATION */
 
-.header-nav {
+/* .header-nav {
   position: relative;
   isolation: isolate;
-  /* overflow: hidden; */
 
   height: 60px;
   flex: 1;
@@ -198,7 +260,7 @@ This set of fonts are used in this project under the license: (.....)
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   background: rgba(84, 68, 51, 0.13);
-}
+} */
 
 /* .header-nav::before {
   content: "";
@@ -224,6 +286,71 @@ This set of fonts are used in this project under the license: (.....)
   border-radius: inherit;
   pointer-events: none;
 } */
+
+.header-nav {
+  position: relative;
+  isolation: isolate;
+
+  height: 60px;
+  flex: 1;
+  min-width: 0;
+
+  padding: 0 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.12);
+
+  background: rgba(84, 68, 51, 0.13);
+
+  /* Keep dropdown visible */
+  overflow: visible;
+}
+
+/* Liquid glass background */
+.header-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.12),
+      rgba(30,25,20,0.18)
+    ),
+    url("/images/background.webp") center 35% / cover;
+
+  filter: blur(0px);
+
+  pointer-events: none;
+}
+
+/* Glass overlay */
+.header-nav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+  z-index: -1;
+
+  background: rgba(25, 22, 19, 0.28);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  pointer-events: none;
+}
+
+
 
 /* NAV LINKS */
 
@@ -592,7 +719,7 @@ html[dir="ltr"] .sidebar-links a:hover {
 
 /* Dropdown */
 
-.language-dropdown {
+/* .language-dropdown {
  position: absolute;
   top: calc(100% + 12px);
   right: -57px;
@@ -613,6 +740,70 @@ html[dir="ltr"] .sidebar-links a:hover {
   z-index: 200;
   background: rgba(84, 68, 51, 0.13);
   isolation: isolate;
+} */
+
+.language-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -57px;
+
+  width: 185px;
+  padding: 8px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  isolation: isolate;
+  overflow: visible;
+
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 16px;
+
+  background: rgba(84, 68, 51, 0.13);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+
+  transition:
+    opacity .25s ease,
+    transform .25s ease,
+    visibility .25s ease;
+
+  z-index: 200;
+}
+
+/* Background image */
+.language-dropdown::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  border-radius: inherit;
+
+  background:
+    url("/images/background.webp")
+    center 35% / cover;
+
+  filter: blur(10px);
+
+  pointer-events: none;
+}
+
+/* Glass overlay */
+.language-dropdown::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  border-radius: inherit;
+  background: rgba(25, 22, 19, 0.55);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  pointer-events: none;
 }
 
 /* Open state */

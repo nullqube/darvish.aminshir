@@ -1,0 +1,22 @@
+@font-face {
+    font-family: "MixedFont";
+    src: url("fonts/Pelak-Bold.woff");
+    unicode-range:
+        U+0600-06FF,  /* Arabic */
+        U+0750-077F,  /* Arabic Supplement */
+        U+08A0-08FF,  /* Arabic Extended-A */
+        U+FB50-FDFF,  /* Arabic Presentation Forms-A */
+        U+FE70-FEFF;  /* Arabic Presentation Forms-B */
+}
+
+@font-face {
+    font-family: "MixedFont";
+    src:url("fonts/helvetica-rounded-bold-5871d05ead8de.otf");
+    unicode-range:
+        U+0000-00FF,  /* Basic Latin + Latin-1 */
+        U+0100-024F;  /* Latin Extended */
+}
+
+body {
+      font-family: "MixedFont";
+}

@@ -137,8 +137,6 @@
 
   border-radius:18px;
 
-  box-shadow:
-  0 10px 40px rgba(0,0,0,.12);
 
   backdrop-filter:blur(20px);
   overflow-x: auto;
@@ -147,6 +145,8 @@
   flex-wrap: wrap;
 
 }
+
+
 
 
 .circle {
@@ -160,7 +160,7 @@
 
   border-radius:14px;
 
-  background: #f73;
+  background:  #f1262e;
 
   z-index:0;
 
@@ -188,6 +188,7 @@
   color:#555;
 
   cursor:pointer;
+  font-family: "MixedFont";
 
 }
 
@@ -280,5 +281,30 @@
     align-items:center;
 
   } */
+
+}
+
+@media (max-width:900px) {
+
+  .tabs  {
+  backdrop-filter: none;
+  background: none;
+  justify-content: center;
+  }
+  .type-switcher {
+   width: 100%;
+  }
+  .type-tabs {
+   width: 100%;
+  flex-wrap: nowrap;
+  backdrop-filter: none;
+  background: none;
+  }
+
+  .type-tabs button {
+    width: 50%;
+  }
+
+  
 
 }

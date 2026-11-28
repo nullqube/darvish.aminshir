@@ -879,10 +879,7 @@ font-size: 22px;
   pointer-events: none;
 }
 
-.pros-text {
-  font-size: 1.3rem;
-  pointer-events: none;
-}
+
 
 @media screen and (max-width: 1597px) {
   .quality-titel {
@@ -985,15 +982,25 @@ font-size: 22px;
 
 }
 
+@media screen and (max-width: 653px) {
+  .quality-titel {
+    position: static;
+ font-size: 2rem;
+  text-align: end;
+  /* font-family: "IRANSansBold"; */
+  /* color: #ef4f00; */
+  color:white;
+  pointer-events: none;
+  text-align: center;
+}
+}
+
+
 @media screen and (max-width: 577px) {
   .quality-titel {
   font-size: 1.5rem;
   text-align: end;
   /* font-family: "IRANSansBold"; */
-  position: fixed;
-  top: 50%;
-  left: 20%;
-  right: 22%;
   /* color: #ef4f00; */
   color:white;
   pointer-events: none;
@@ -1012,16 +1019,23 @@ font-size: 22px;
   font-size: 1.5rem;
   text-align: end;
   /* font-family: "IRANSansBold"; */
-  position: fixed;
-  top: 50%;
-  left: 10%;
-  right: 18%;
   /* color: #ef4f00; */
   color:white;
   pointer-events: none;
   text-align: center;
 }
 
+}
+
+.pros-text {
+  font-size: 1.3rem;
+  pointer-events: none;
+}
+
+@media (max-width:775px) {
+  .pros-text {
+  font-size: 1rem;
+}
 }
 
 
@@ -1055,8 +1069,7 @@ font-size: 22px;
 @media screen and (max-width: 775px) {
 .product-info-container {
   width: 64%;
-  height: 38vh;
-  background-color: rgba(216,73,3,.45);
+  /* height: 38vh; */
   border-radius: 13px;
   margin-left: -21px;
   position: fixed;
@@ -1064,6 +1077,10 @@ font-size: 22px;
   z-index: 1;
   opacity: 0;
   pointer-events: none;
+  padding: 13px;
+  border: 1px solid rgba(0,0,0,.1);
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(10px);
 }
 
 }
@@ -1071,8 +1088,7 @@ font-size: 22px;
 @media screen and (max-width: 370px) {
 .product-info-container {
   width: 86%;
-  height: 38vh;
-  background-color: rgba(216,73,3,.45);
+  /* height: 38vh; */
   border-radius: 13px;
   margin-left: -21px;
   position: fixed;
@@ -1087,8 +1103,6 @@ font-size: 22px;
 @media screen and (max-width: 653px) {
 .product-info-container-2 {
   width: 93%;
-  height: 23vh;
-  background-color: rgba(216,73,3,.45);
   border-radius: 13px;
   /* margin-left: -21px; */
   position: fixed;
@@ -1096,6 +1110,13 @@ font-size: 22px;
   z-index: 1;
   opacity: 0;
   pointer-events: none;
+    border: 1px solid rgba(0,0,0,.1);
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  padding: 10px;
 }
 
 }
@@ -1103,8 +1124,6 @@ font-size: 22px;
 @media screen and (max-width: 413px) {
 .product-info-container-2 {
   width: 93%;
-  height: 28vh;
-  background-color: rgba(216,73,3,.45);
   border-radius: 13px;
   margin-left: -5px;
   position: fixed;
@@ -1112,6 +1131,9 @@ font-size: 22px;
   z-index: 1;
   opacity: 0;
   pointer-events: none;
+    border: 1px solid rgba(0,0,0,.1);
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(10px);
 }
 
 }
@@ -1192,13 +1214,22 @@ font-size: 22px;
 
 }
 
+@media screen and (max-width: 653px) {
+  .quality-text {
+  position: static;
+  font-size: 1rem;
+  text-align: end;
+  /* font-family: "VazirBold"; */
+  color: white;
+   pointer-events: none;
+   width: 59%;
+}
+
+}
+
 @media screen and (max-width: 577px) {
   .quality-text {
   font-size: .8rem;
-  position: fixed;
-  top: 64%;
-  left: 18%;
-  right: 7%;
   text-align: end;
   /* font-family: "VazirBold"; */
   color: white;
@@ -1211,10 +1242,6 @@ font-size: 22px;
 @media screen and (max-width: 370px) {
   .quality-text {
   font-size: .8rem;
-  position: fixed;
-  top: 64%;
-  left: 6%;
-  right: 7%;
   text-align: end;
   /* font-family: "VazirBold"; */
   color: white;
@@ -1261,7 +1288,7 @@ font-size: 22px;
 
 @media screen and (max-width: 653px) {
  .titel-left {
-   text-align: center;
+   text-align: end;
     left: 0;
     right:0;
     font-size: 1.5rem;
@@ -1272,7 +1299,7 @@ font-size: 22px;
 
 @media screen and (max-width: 493px) {
  .titel-left {
-   text-align: center;
+   text-align: end;
     left: 3%;
     right:0;
     font-size: 1.3rem;
@@ -1283,7 +1310,7 @@ font-size: 22px;
 
 @media screen and (max-width: 413px) {
  .titel-left {
-   text-align: center;
+   text-align: end;
     left: 3%;
     right:0;
     font-size: 1.1rem;
@@ -1323,11 +1350,10 @@ font-size: 22px;
 @media screen and (max-width: 653px) {
  .text-left {
   font-size: .9rem;
-  text-align: center;
-   left:7%;
-   right: 2%;
-   top: 17%;
-   width: 86%;
+  text-align: justify;
+   width: 95%;
+   margin-top: 2%;
+   direction: rtl;
 }
 
 }
@@ -1335,7 +1361,7 @@ font-size: 22px;
 @media screen and (max-width: 493px) {
  .text-left {
   font-size: .8rem;
-  text-align: center;
+  text-align: justify;
    left:8%;
    right: 2%;
    top: 16%;
@@ -1346,7 +1372,7 @@ font-size: 22px;
 @media screen and (max-width: 413px) {
  .text-left {
   font-size: .8rem;
-  text-align: center;
+ text-align: justify;
    left:8%;
    right: 2%;
    top: 17%;
@@ -1657,11 +1683,9 @@ opacity: .05;
 
 .footer {
 width: 100%;
-  /* height: 35vh; */
   background-color: black;
   margin-top: 2%;
   display: flex;
-  /* flex-direction: row-reverse; */
   flex-direction: column;
   color: white;
 }
@@ -1878,7 +1902,7 @@ margin-right: 2.6rem;
   width: 15.2rem;
   margin-top: 6%;
 } */
-
+/* 
 @media screen and (max-width: 1064px) {
 .footer-logo {
  height: 11.2rem;
@@ -1902,7 +1926,7 @@ margin-right: 2.6rem;
 display: none;
 }
 
-}
+} */
 
 .brand-tabel-container {
   display: flex;
@@ -2513,11 +2537,12 @@ height: 100vh;
 
 .test-4-h1 {
   color: white;
-  position: fixed;
+ position: absolute;
+  /* font-family: VAZIRBOLD; */
+    position: fixed;
   width: 35%;
   top: 17%;
   left: 3%;
-  /* font-family: VAZIRBOLD; */
   font-size: 23px;
   text-align: center;
   opacity: 0;
@@ -2527,11 +2552,11 @@ height: 100vh;
 @media screen and (max-width: 1265px) {
  .test-4-h1 {
   color: white;
+  /* font-family: VAZIRBOLD; */
   position: fixed;
   width: 33%;
   top: 17%;
   left: 3%;
-  /* font-family: VAZIRBOLD; */
   font-size: 19px;
   text-align: center;
   opacity: 0;
@@ -2542,11 +2567,11 @@ height: 100vh;
 @media screen and (max-width: 838px) {
  .test-4-h1 {
   color: white;
-  position: fixed;
+  /* font-family: VAZIRBOLD; */
+    position: fixed;
   width: 33%;
   top: 17%;
   left: 3%;
-  /* font-family: VAZIRBOLD; */
   font-size: 15px;
   text-align: center;
   opacity: 0;
@@ -2556,29 +2581,23 @@ height: 100vh;
 
 @media screen and (max-width: 775px) {
   .test-4-h1 {
+    position: absolute;
     color: white;
-    position: fixed;
-    width: 89%;
-    top: 12%;
-    left: 4%;
     /* font-family: VAZIRBOLD; */
     font-size: 15px;
-    text-align: center;
+    text-align: justify;
+    direction: rtl;
     opacity: 0;
     pointer-events: none;
+    width: 93%;
   }
 }
 
 @media screen and (max-width: 530px) {
   .test-4-h1 {
     color: white;
-    position: fixed;
-    width: 89%;
-    top: 10%;
-    left: 4%;
     /* font-family: VAZIRBOLD; */
     font-size: 15px;
-    text-align: center;
     opacity: 0;
     pointer-events: none;
   }
@@ -2586,13 +2605,8 @@ height: 100vh;
 
 @media screen and (max-width: 462px) {
   .test-4-h1 {
- position: fixed;
-    width: 93%;
-    top: 12%;
-    left: 4%;
     /* font-family: VAZIRBOLD; */
     font-size: 12px;
-    text-align: center;
     opacity: 0;
     pointer-events: none;
     padding: 0 5%;
@@ -2601,13 +2615,9 @@ height: 100vh;
 
 @media screen and (max-width: 390px) {
   .test-4-h1 {
- position: fixed;
-    width: 93%;
-    top: 10%;
-    left: 4%;
+
     /* font-family: VAZIRBOLD; */
     font-size: 12px;
-    text-align: center;
     opacity: 0;
     pointer-events: none;
     padding: 0 5%;
@@ -2621,11 +2631,11 @@ height: 100vh;
 
 .test-4-h2 {
   color: white;
-  position: fixed;
+  /* font-family: VAZIRBOLD; */
+    position: fixed;
   width: 39%;
   top: 59%;
   left: 58%;
-  /* font-family: VAZIRBOLD; */
   font-size: 23px;
   text-align: center;
   opacity: 0;
@@ -2635,11 +2645,11 @@ height: 100vh;
  @media screen and (max-width: 1060px) {
     .test-4-h2 {
     color: white;
-    position: fixed;
+    /* font-family: VAZIRBOLD; */
+       position: fixed;
     width: 39%;
     top: 19%;
     left: 58%;
-    /* font-family: VAZIRBOLD; */
     font-size: 23px;
     text-align: center;
     opacity: 0;
@@ -2649,29 +2659,24 @@ height: 100vh;
 
 @media screen and (max-width: 774px) {
   .test-4-h2 {
+    position: static;
+    width: 90%;
     color: white;
-    position: fixed;
-    width: 65%;
-    top: 14%;
-    left: 15%;
     /* font-family: VAZIRBOLD; */
     font-size: 15px;
-    text-align: center;
+    text-align: justify;
+
     opacity: 0;
     pointer-events: none;
+    direction: rtl;
   }
 }
 
 @media screen and (max-width: 650px) {
   .test-4-h2 {
     color: white;
-    position: fixed;
-    width: 65%;
-    top: 11%;
-    left: 15%;
     /* font-family: VAZIRBOLD; */
     font-size: 15px;
-    text-align: center;
     opacity: 0;
     pointer-events: none;
   }
@@ -2680,13 +2685,8 @@ height: 100vh;
 @media screen and (max-width: 462px) {
   .test-4-h2 {
     color: white;
-    position: fixed;
-    width: 65%;
-    top: 14%;
-    left: 15%;
     /* font-family: VAZIRBOLD; */
     font-size: 12px;
-    text-align: center;
     opacity: 0;
     pointer-events: none;
   }
@@ -2696,13 +2696,8 @@ height: 100vh;
   .test-4-h2 {
    
 color: white;
-    position: fixed;
-    width: 77%;
-    top: 12%;
-    left: 13%;
     /* font-family: VAZIRBOLD; */
     font-size: 12px;
-    text-align: center;
     opacity: 0;
     pointer-events: none;
   }
@@ -2716,7 +2711,7 @@ color: white;
   .test-4-h1-container {
 width: 93%;
   height: 23vh;
-  background-color: rgba(216,73,3,.45);
+  /* background-color: rgba(216,73,3,.45); */
   border-radius: 13px;
   margin-left: 17px;
   position: fixed;
@@ -2724,6 +2719,13 @@ width: 93%;
   z-index: 1;
   opacity: 0;
   pointer-events: none;
+    display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0px 34px;
+  border: 1px solid rgba(0,0,0,.1);
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(10px);
 }
 }
 

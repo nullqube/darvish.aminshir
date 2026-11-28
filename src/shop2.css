@@ -1,0 +1,323 @@
+.company-product-wrapper {
+ width: 100%;
+  background-color: white;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.company-product-titel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.our-product-text {
+  margin-top: 6%;
+  font-size: 2.5rem;
+  font-family: "pelak";
+}
+
+.our-product-line {
+  width: 6%;
+  height: 2.3px;
+  background-color: black;
+  margin-top: 0.5%;
+}
+
+.product-container {
+  width: 100%;
+  margin-top: 0;
+  display: flex;
+  flex-wrap: wrap;
+     justify-content: center;
+  align-items: center;
+  gap: 15px;
+
+}
+
+
+@media(max-width:1543px) {
+  .product-container {
+  width: 100%;
+  margin-top: 7%;
+  display: flex;
+  flex-wrap: wrap;
+  padding-bottom: 9%;
+  gap: 2%;
+  /* justify-content: center; */
+  padding-left: 3%;
+}
+}
+
+@media(max-width:900px) {
+  .product-container  {
+    padding-left: 0;
+    margin-top: 12%;
+  }
+}
+
+
+.product-card {
+  width: 360px;
+  /* background-color: beige; */
+  margin-left: 4.5%;
+  border-radius: 32px;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  margin-top: 2%;
+}
+
+@media(max-width:1543px) {
+  .product-card {
+  width: 360px;
+  /* background-color: beige; */
+  margin-left: 0;
+  border-radius: 32px;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  margin-top: 2%;
+}
+}
+
+
+
+.product-name-container {
+  height: 80px;
+  padding: 10px 20px;
+  display: flex;
+  /* align-items: center; */
+  width: 89%;
+  justify-content: space-between;
+}
+
+.product-thumbnail-pic {
+  border-radius: 26px;
+  margin-top: -9%;
+  height: 34vh;
+}
+
+.product-name {
+  /* font-family: "Bowlby One SC", sans-serif; */
+  font-weight: 600;
+  font-style: normal;
+  font-size: 15px;
+}
+
+.product-footer-arrow-conatiner {
+  background-color: #f73;
+  border-radius:4rem;
+  flex-shrink: 0;
+  height: 2rem;
+  width: 2rem;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  padding: 7px;
+  margin-top: -2%;
+}
+
+.product-footer-svg {
+  fill: white;
+  height: 1.7rem;
+  width: 1.7rem;
+}
+
+.product-card-2 {
+  width: 360px;
+  margin-left: 10%;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center;
+  align-items: center; */
+  /* border: 2px solid black; */
+}
+
+.company-product-titel-2 {
+  display: flex;
+  align-items: center;
+  border-bottom: 2.5px solid black;
+  padding: 9px 0;
+}
+
+.circel {
+  width: 8px;
+  height: 8px;
+  background-color: #000;
+  border-radius: 20px;
+}
+
+
+
+.product-name-2 {
+  /* font-family: "Bowlby One SC", sans-serif; */
+  font-weight: 600;
+  font-style: normal;
+  margin-left: 4%;
+  font-size: 18px;
+}
+
+.valve-type-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 2px;
+  border-bottom: 1.5px solid gray;
+}
+
+.valve-type-text {
+  font-size: 14.5px;
+  /* font-family: "IRANSANS"; */
+}
+
+
+.valve-size-text {
+   font-size: 13.5px;
+  /* font-family: "IRANSANS"; */
+}
+
+.product-card-3 {
+  width: 360px;
+  margin-left: 10%;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  background-image: url("./images/DSC00586\(5\).jpg");
+  /* justify-content: center;
+  align-items: center; */
+  /* border: 2px solid black; */
+}
+
+.product-name-3 {
+  font-family: "Bowlby One SC", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 22px;
+  margin-top: 9%;
+  margin-left: 6%;
+}
+
+.product-sub-text {
+  margin-top: 4%;
+  margin-left: 6%;
+  font-family: "VAZIRBOLD";
+  color: gray;
+}
+
+.product-brandName {
+  font-size: 20px;
+  margin-top: 72%;
+  margin-left: 6%;
+}
+
+
+.product-filter {
+  margin-top: 7%;
+  width: 93%;
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  flex-direction: row-reverse;
+  margin-bottom: 2%;
+}
+
+@media(max-width: 1249px) {
+  .product-filter {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+   position: fixed;
+  bottom: 0px;
+  z-index: 1;
+  flex-direction: column;
+  max-width: 600px;
+  border: 1px solid rgba(0,0,0,.1);
+  background: rgba(255,255,255,.7);
+  backdrop-filter: blur(10px);
+}
+}
+
+@media(max-width: 619px) {
+  .product-filter  {
+    max-width: 90%;
+  }
+}
+
+
+
+.gold-ornament {
+  position: fixed;
+  z-index: 0;
+  width: 390px;
+  height: 390px;
+  object-fit: contain;
+  left: 50%;
+  top: 355px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.logo-card {
+  height: 274px;
+  border: 1px solid #e3e3e3;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  aspect-ratio: 370 / 279;
+  border: 1px solid rgba(0,0,0,.1);
+  background: rgba(255,255,255,.7);
+  backdrop-filter: blur(10px);
+}
+
+.logo-card-image {
+    height: 100%;
+}
+
+
+
+
+.logo-card {
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+/* Matching products */
+.logo-card.is-match {
+    opacity: 1;
+    transform: scale(1);
+    order: -1;
+}
+
+/* Non-matching products */
+.logo-card.is-dimmed {
+    opacity: 0.5;
+    transform: scale(0.98);
+}
+
+.hero-bg {
+  background-image: url("/src/images/dust-pic.webp");
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: 0;
+}
