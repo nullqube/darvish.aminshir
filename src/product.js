@@ -450,7 +450,7 @@ const productId = Number(params.get("id"));
 
 const product = products.find(item => item.id === productId);
 
-
+console.log(product);
 
 if(product){
 

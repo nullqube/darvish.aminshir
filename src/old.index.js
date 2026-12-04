@@ -1150,6 +1150,7 @@ function createAllAnimations() {
 
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 
 function onMouseDown(event) {
@@ -1262,6 +1263,7 @@ if (window.innerWidth > 833) {
 
 // < --- card-animation --->
 
+// ------ company purpose -------
 
 
 let progress;
@@ -1309,84 +1311,213 @@ const translateY3 =
   window.innerWidth < 403 ? -51 :
   window.innerWidth < 555 ? -52 :
   -58;
-window.addEventListener('scroll', () => {
-  progress = getSectionScrollProgress(section);
-  console.log(progress); // 0 → 1 within this section
-  li1.style.opacity = '0.3';
-  li2.style.opacity = '0.3';
-  li3.style.opacity = '0.3';
+// window.addEventListener('scroll', () => {
+//   progress = getSectionScrollProgress(section);
+//   console.log(progress); // 0 → 1 within this section
+//   li1.style.opacity = '0.3';
+//   li2.style.opacity = '0.3';
+//   li3.style.opacity = '0.3';
 
-  // div1.style.transform = 'translateY(0)';
-  // div2.style.transform = 'translateY(0)';
-  div1.style.transform = 'translateY(0)';
-  div2.style.transform = 'translateY(0)';
-  div3.style.transform = 'translateY(0)';
+//   // div1.style.transform = 'translateY(0)';
+//   // div2.style.transform = 'translateY(0)';
+// //   div1.style.transform = 'translateY(0)';
+// //   div2.style.transform = 'translateY(0)';
+// //   div3.style.transform = 'translateY(0)';
+
+//   if (progress > 0.2 && progress < 0.4) {
+//     li1.style.opacity = '1';
+//     companyWrapper.style.transform = `translateY(${translateY}rem)`;
+
+//     companyTitel.classList.add("fade-in");
+//     companyImage.classList.add("fade-in");
+//     companyNumber.classList.add("fade-in");
+//     companySvg.classList.add("rotate-in");
+
+//     companyTitel2.classList.remove("fade-in");
+//     companyImage2.classList.remove("fade-in");
+//     companyNumber2.classList.remove("fade-in");
+//     companySvg2.classList.remove("rotate-in");
+
+//     companyTitel3.classList.remove("fade-in");
+//     companyImage3.classList.remove("fade-in");
+//     companyNumber3.classList.remove("fade-in");
+//     companySvg3.classList.remove("rotate-in");
+
+//   } else if (progress > 0.4 && progress < 0.6) {
+//     li2.style.opacity = '1';
+//     companyWrapper.style.transform = `translateY(${translateY2}rem)`;
+//     // div1.style.transform = `translateY(${translateYPic}vh)`;
+//     // div2.style.transform = `translateY(${translateYPic}vh)`;
+
+//     companyTitel.classList.remove("fade-in");
+//     companyImage.classList.remove("fade-in");
+//     companyNumber.classList.remove("fade-in");
+//     companySvg.classList.remove("rotate-in");
+
+//     companyTitel2.classList.add("fade-in");
+//     companyImage2.classList.add("fade-in");
+//     companyNumber2.classList.add("fade-in");
+//     companySvg2.classList.add("rotate-in");
+
+//     companyTitel3.classList.remove("fade-in");
+//     companyImage3.classList.remove("fade-in");
+//     companyNumber3.classList.remove("fade-in");
+//     companySvg3.classList.remove("rotate-in");
+
+
+//   } else if (progress >= 0.6) {
+//     li3.style.opacity = '1';
+//     companyWrapper.style.transform = `translateY(${translateY3}rem)`;
+//     div3.style.transform = `translateY(${translateYPic * 2}vh)`;
+
+//     companyTitel.classList.remove("fade-in");
+//     companyImage.classList.remove("fade-in");
+//     companyNumber.classList.remove("fade-in");
+//     companySvg.classList.remove("rotate-in");
+
+//     companyTitel2.classList.remove("fade-in");
+//     companyImage2.classList.remove("fade-in");
+//     companyNumber2.classList.remove("fade-in");
+//     companySvg2.classList.remove("rotate-in");
+
+//     companyTitel3.classList.add("fade-in");
+//     companyImage3.classList.add("fade-in");
+//     companyNumber3.classList.add("fade-in");
+//     companySvg3.classList.add("rotate-in");
+
+
+//   }
+// });
+const mobileQuery = window.matchMedia('(max-width: 768px)');
+const isMobile = () => mobileQuery.matches;
+
+const items = [
+  { li: li1, title: companyTitel,  img: companyImage,  num: companyNumber,  svg: companySvg  },
+  { li: li2, title: companyTitel2, img: companyImage2, num: companyNumber2, svg: companySvg2 },
+  { li: li3, title: companyTitel3, img: companyImage3, num: companyNumber3, svg: companySvg3 },
+];
+
+const textBox = document.querySelector('.company-purpose-text');
+const pictureBox = document.querySelector('.company-purpose-picture');
+
+// function setActive(index) {
+//   items.forEach((it, i) => {
+//     const on = i === index;
+//     it.title.classList.toggle('fade-in', on);
+//     it.img.classList.toggle('fade-in', on);
+//     it.num.classList.toggle('fade-in', on);
+//     it.svg.classList.toggle('rotate-in', on);
+//   });
+// }
+
+function setActive(index) {
+  items.forEach((it, i) => {
+    const on = i === index;
+    [
+      [it.title, 'fade-in'],
+      [it.img,   'fade-in'],
+      [it.num,   'fade-in'],
+      [it.svg,   'rotate-in'],
+    ].forEach(([el, cls]) => el.classList.toggle(cls, on));
+  });
+}
+
+function updateDesktop(progress) {
+  items.forEach(it => (it.li.style.opacity = '0.3'));
+  div3.style.transform = '';
 
   if (progress > 0.2 && progress < 0.4) {
     li1.style.opacity = '1';
     companyWrapper.style.transform = `translateY(${translateY}rem)`;
-
-    companyTitel.classList.add("fade-in");
-    companyImage.classList.add("fade-in");
-    companyNumber.classList.add("fade-in");
-    companySvg.classList.add("rotate-in");
-
-    companyTitel2.classList.remove("fade-in");
-    companyImage2.classList.remove("fade-in");
-    companyNumber2.classList.remove("fade-in");
-    companySvg2.classList.remove("rotate-in");
-
-    companyTitel3.classList.remove("fade-in");
-    companyImage3.classList.remove("fade-in");
-    companyNumber3.classList.remove("fade-in");
-    companySvg3.classList.remove("rotate-in");
-
+    setActive(0);
   } else if (progress > 0.4 && progress < 0.6) {
     li2.style.opacity = '1';
     companyWrapper.style.transform = `translateY(${translateY2}rem)`;
-    div1.style.transform = `translateY(${translateYPic}vh)`;
-    div2.style.transform = `translateY(${translateYPic}vh)`;
-
-    companyTitel.classList.remove("fade-in");
-    companyImage.classList.remove("fade-in");
-    companyNumber.classList.remove("fade-in");
-    companySvg.classList.remove("rotate-in");
-
-    companyTitel2.classList.add("fade-in");
-    companyImage2.classList.add("fade-in");
-    companyNumber2.classList.add("fade-in");
-    companySvg2.classList.add("rotate-in");
-
-    companyTitel3.classList.remove("fade-in");
-    companyImage3.classList.remove("fade-in");
-    companyNumber3.classList.remove("fade-in");
-    companySvg3.classList.remove("rotate-in");
-
-
+    setActive(1);
   } else if (progress >= 0.6) {
     li3.style.opacity = '1';
     companyWrapper.style.transform = `translateY(${translateY3}rem)`;
     div3.style.transform = `translateY(${translateYPic * 2}vh)`;
-
-    companyTitel.classList.remove("fade-in");
-    companyImage.classList.remove("fade-in");
-    companyNumber.classList.remove("fade-in");
-    companySvg.classList.remove("rotate-in");
-
-    companyTitel2.classList.remove("fade-in");
-    companyImage2.classList.remove("fade-in");
-    companyNumber2.classList.remove("fade-in");
-    companySvg2.classList.remove("rotate-in");
-
-    companyTitel3.classList.add("fade-in");
-    companyImage3.classList.add("fade-in");
-    companyNumber3.classList.add("fade-in");
-    companySvg3.classList.add("rotate-in");
-
-
+    setActive(2);
   }
-});
+}
 
+// function updateMobile(progress) {
+//   // progress 0.2 → 0.6 maps to card 0 → card 2, continuously
+//   const t = Math.min(Math.max((progress - 0.2) / 0.4, 0), 1) * 2;
+//   const width = textBox.clientWidth;
+
+//   // RTL layout: cards go off to the left, so move the track to the right
+//   companyWrapper.style.transform = `translateX(${t * width}px)`;
+
+//   // images: same stacking logic as desktop, scaled to the 50vh picture box
+//   const picH = pictureBox.clientHeight;
+//   div3.style.transform = progress >= 0.6 ? `translateY(${-2 * picH}px)` : '';
+
+//   setActive(Math.round(t));
+// }
+
+// function updateMobile(progress) {
+//   // one card per scroll step, always snapped to the center
+//   const index = progress < 0.4 ? 0 : progress < 0.6 ? 1 : 2;
+//   const width = textBox.clientWidth;
+
+//   // RTL layout: move the track to the right to bring the next card to the center
+//   companyWrapper.style.transform = `translateX(${index * width}px)`;
+
+//   const picH = pictureBox.clientHeight;
+//   div3.style.transform = index === 2 ? `translateY(${-2 * picH}px)` : '';
+
+//   setActive(index);
+// }
+
+
+let lastMobileIndex = -2;
+
+function updateMobile(progress) {
+  // -1 = section not pinned yet, nothing animated
+  const index =
+    progress < 0.2 ? -1 :
+    progress < 0.4 ? 0  :
+    progress < 0.6 ? 1  : 2;
+
+  // only do work when the active card actually changes
+  if (index === lastMobileIndex) return;
+  lastMobileIndex = index;
+
+  const slide = Math.max(index, 0);
+  const width = textBox.clientWidth;
+  companyWrapper.style.transform = `translateX(${slide * width}px)`;
+
+  const picH = pictureBox.clientHeight;
+  div3.style.transform = index === 2 ? `translateY(${-2 * picH}px)` : '';
+
+  setActive(index);
+}
+
+function onScroll() {
+  progress = getSectionScrollProgress(section);
+  isMobile() ? updateMobile(progress) : updateDesktop(progress);
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// clean up inline styles when crossing the breakpoint
+// mobileQuery.addEventListener('change', () => {
+//   companyWrapper.style.transform = '';
+//   div3.style.transform = '';
+//   items.forEach(it => (it.li.style.opacity = ''));
+//   onScroll();
+// });
+mobileQuery.addEventListener('change', () => {
+  lastMobileIndex = -2;
+  companyWrapper.style.transform = '';
+  div3.style.transform = '';
+  items.forEach(it => (it.li.style.opacity = ''));
+  setActive(-1);
+  onScroll();
+});
+onScroll();
 
 const svg = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">
@@ -1415,6 +1546,23 @@ gsap.fromTo(
       start: "top top",
       end: "bottom bottom",
       scrub: 1
+    }
+  }
+);
+
+gsap.fromTo(
+  ".div-1-inner",
+  {
+    clipPath: "inset(100% 100% 100%)"
+  },
+  {
+    clipPath: "inset(0% 0% 0%)",
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".company-purpose-container",
+      start: "top top",
+      end: "top -220%",
+      scrub: 1,
     }
   }
 );
@@ -1631,7 +1779,7 @@ function getBodyEnterPosition() {
 
   if (width < 1024) {
     return {
-      x: 0.08,
+      x: 0.06,
       y: -0.009,
       z: 0.06
     };
@@ -1680,8 +1828,8 @@ function getValveHeadEnterPosition() {
 
   if (width < 1024) {
     return {
-      x: 0.1,
-      y: 0.0006,
+      x: 0.08,
+      y: 0.006,
       z: 0.07
     };
   }
@@ -1769,449 +1917,449 @@ function Page2ObjectPosition() {
 // ============  fiterjs ===============
 
 
-const products = [
-  { id: 1,
-    name: "1'' ",
-    size: "1inch",
-    type: "گاز",
-    image: "/images/1-inch.jpg"
-  },
-  { id: 2,
-    name: "1'' ",
-    size: "1inch",
-    type: "گاز",
-    image: "/images/1-inch-abkari.jpg"
-  },
+// const products = [
+//   { id: 1,
+//     name: "1'' ",
+//     size: "1inch",
+//     type: "گاز",
+//     image: "/images/1-inch.jpg"
+//   },
+//   { id: 2,
+//     name: "1'' ",
+//     size: "1inch",
+//     type: "گاز",
+//     image: "/images/1-inch-abkari.jpg"
+//   },
   
-  { id: 3,
-    name: "1'' R E",
-    size: "1inch",
-    type: "گاز",
-    image: "/images/1-inch-RE.jpg"
-  },
-   { id: 4,
-    name: "1'' R E",
-    size: "1inch",
-    type: "گاز",
-    image: "/images/1-inch-RE-abkari.jpg"
-  },
-   { id: 5,
-    name: "1'' F",
-    size: "1inch",
-    type: "گاز",
-    image: "/images/1-inch-f.jpg"
-  },
-  { id: 6,
-    name: "1'' R L",
-    size: "1inch",
-    type: "گاز",
-    image: "/images/1-inch-RL.jpg"
-  },
-   { id: 7,
-    name: "1'' R L",
-    size: "1inch",
-    type: "گاز",
-    image: "/images/i-inch-RL-abkari.jpg"
-  },
-  { id: 8,
-    name: "1''",
-    size: "1inch",
-    type: "گاز",
-    image: "/images/1-inch (2).jpg"
-  },
-   { id: 9,
-    name: "1''",
-    size: "1inch",
-    type: "گاز",
-    image: "/images/1-inch-abkari (2).jpg"
-  },
-   { id: 10,
-    name: "1''",
-    size: "1inch",
-    type: "گاز",
-    image: "/images/1-inch (3).jpg"
-  },
-  { id: 11,
-    name: "1/2'' ",
-    size: "1/2inch",
-    type: "گاز",
-    image: "/images/1.2-inch.jpg"
-  },
-   { id: 12,
-    name: "1/2''",
-    size: "1/2inch",
-    type: "گاز",
-    image: "/images/1.2-inch-abkari.jpg"
-  },
-   { id: 13,
-    name: "1/2'' F",
-    size: "1/2inch",
-    type: "گاز",
-    image: "/images/1.2-inch-f.jpg"
-  },
-    { id: 14,
-    name: "1/2'' ",
-    size: "1/2inch",
-    type: "گاز",
-    image: "/images/1.2-inch (2).jpg"
-  },
-    { id: 15,
-    name: "1/2'' ",
-    size: "1/2inch",
-    type: "گاز",
-    image: "/images/1.2-inch-abkari (2).jpg"
-  },
-    { id: 16,
-    name: "1/2'' ",
-    size: "1/2inch",
-    type: "گاز",
-    image: "/images/1.2-inch (3).jpg"
-  },
-  {  id: 17,
-    name: "2 '' ",
-    size: "2inch",
-    type: "گاز",
-    image: "/images/2-inch.jpg"
-  }, 
-  {  id: 18,
-    name: "2'' ",
-    size: "2inch",
-    type: "گاز",
-    image: "/images/2-inch-abkari.jpg"
-  }, 
-  { id: 19,
-    name: "3/4'' F",
-    size: "3/4inch",
-    type: "گاز",
-    image: "/images/3.4-inch.jpg"
-  },
-   { id: 20,
-    name: "3/4'' F",
-    size: "3/4inch",
-    type: "گاز",
-    image: "/images/3.4-inch-abkari.jpg"
-  },
-   { id: 21,
-    name: "3/4'' F",
-    size: "3/4inch",
-    type: "گاز",
-    image: "/images/3.4-inch-f.jpg"
-  },
-   { id: 22,
-    name: "3/4'' F",
-    size: "3/4inch",
-    type: "گاز",
-    image: "/images/3.4-inch (2).jpg"
-  },
-   { id: 23,
-    name: "3/4'' F",
-    size: "3/4inch",
-    type: "گاز",
-    image: "/images/3.4-inch-abkari (2).jpg"
-  },
-  { id: 24,
-    name: "3/4 '' F",
-    size: "3/4inch",
-    type: "گاز",
-    image: "/images/3.4-inch (3).jpg"
-  },
+//   { id: 3,
+//     name: "1'' R E",
+//     size: "1inch",
+//     type: "گاز",
+//     image: "/images/1-inch-RE.jpg"
+//   },
+//    { id: 4,
+//     name: "1'' R E",
+//     size: "1inch",
+//     type: "گاز",
+//     image: "/images/1-inch-RE-abkari.jpg"
+//   },
+//    { id: 5,
+//     name: "1'' F",
+//     size: "1inch",
+//     type: "گاز",
+//     image: "/images/1-inch-f.jpg"
+//   },
+//   { id: 6,
+//     name: "1'' R L",
+//     size: "1inch",
+//     type: "گاز",
+//     image: "/images/1-inch-RL.jpg"
+//   },
+//    { id: 7,
+//     name: "1'' R L",
+//     size: "1inch",
+//     type: "گاز",
+//     image: "/images/i-inch-RL-abkari.jpg"
+//   },
+//   { id: 8,
+//     name: "1''",
+//     size: "1inch",
+//     type: "گاز",
+//     image: "/images/1-inch (2).jpg"
+//   },
+//    { id: 9,
+//     name: "1''",
+//     size: "1inch",
+//     type: "گاز",
+//     image: "/images/1-inch-abkari (2).jpg"
+//   },
+//    { id: 10,
+//     name: "1''",
+//     size: "1inch",
+//     type: "گاز",
+//     image: "/images/1-inch (3).jpg"
+//   },
+//   { id: 11,
+//     name: "1/2'' ",
+//     size: "1/2inch",
+//     type: "گاز",
+//     image: "/images/1.2-inch.jpg"
+//   },
+//    { id: 12,
+//     name: "1/2''",
+//     size: "1/2inch",
+//     type: "گاز",
+//     image: "/images/1.2-inch-abkari.jpg"
+//   },
+//    { id: 13,
+//     name: "1/2'' F",
+//     size: "1/2inch",
+//     type: "گاز",
+//     image: "/images/1.2-inch-f.jpg"
+//   },
+//     { id: 14,
+//     name: "1/2'' ",
+//     size: "1/2inch",
+//     type: "گاز",
+//     image: "/images/1.2-inch (2).jpg"
+//   },
+//     { id: 15,
+//     name: "1/2'' ",
+//     size: "1/2inch",
+//     type: "گاز",
+//     image: "/images/1.2-inch-abkari (2).jpg"
+//   },
+//     { id: 16,
+//     name: "1/2'' ",
+//     size: "1/2inch",
+//     type: "گاز",
+//     image: "/images/1.2-inch (3).jpg"
+//   },
+//   {  id: 17,
+//     name: "2 '' ",
+//     size: "2inch",
+//     type: "گاز",
+//     image: "/images/2-inch.jpg"
+//   }, 
+//   {  id: 18,
+//     name: "2'' ",
+//     size: "2inch",
+//     type: "گاز",
+//     image: "/images/2-inch-abkari.jpg"
+//   }, 
+//   { id: 19,
+//     name: "3/4'' F",
+//     size: "3/4inch",
+//     type: "گاز",
+//     image: "/images/3.4-inch.jpg"
+//   },
+//    { id: 20,
+//     name: "3/4'' F",
+//     size: "3/4inch",
+//     type: "گاز",
+//     image: "/images/3.4-inch-abkari.jpg"
+//   },
+//    { id: 21,
+//     name: "3/4'' F",
+//     size: "3/4inch",
+//     type: "گاز",
+//     image: "/images/3.4-inch-f.jpg"
+//   },
+//    { id: 22,
+//     name: "3/4'' F",
+//     size: "3/4inch",
+//     type: "گاز",
+//     image: "/images/3.4-inch (2).jpg"
+//   },
+//    { id: 23,
+//     name: "3/4'' F",
+//     size: "3/4inch",
+//     type: "گاز",
+//     image: "/images/3.4-inch-abkari (2).jpg"
+//   },
+//   { id: 24,
+//     name: "3/4 '' F",
+//     size: "3/4inch",
+//     type: "گاز",
+//     image: "/images/3.4-inch (3).jpg"
+//   },
   
-  { id: 25,
-    name: "3/8'' F",
-    size: "3/8inch",
-    type: "گاز",
-    image: "/images/3.8-inch-f.jpg"
-  },
-   { id: 26,
-    name: "3/8'' F",
-    size: "3/8inch",
-    type: "گاز",
-    image: "/images/3.8-inch-f-abkari.jpg"
-  },
-    { id: 27,
-    name: "3/8'' F",
-    size: "3/8inch",
-    type: "گاز",
-    image: "/images/3.8-inch (3).jpg"
-  },
-   { id: 28,
-    name: "3/8'' F",
-    size: "3/8inch",
-    type: "گاز",
-    image: "/images/3.8-inch-abkari (2).jpg"
-  },
-  { id: 29,
-    name: "3/8'' F",
-    size: "3/8inch",
-    type: "اب",
-    image: "/images/3.8-inch (4).jpg"
-  },
-  { id: 30,
-    name: "1 1/2'' ",
-    size: "1 1/2inch",
-    type: "گاز",
-    image: "/images/1-1.2-inch.jpg"
-  },
-   { id: 31,
-    name: "1 1/2'' ",
-    size: "1 1/2inch",
-    type: "گاز",
-    image: "/images/1-1.2-inch-abkari.jpg"
-  },
-   { id: 32,
-    name: "1 1/2 '' R L",
-    size: "1 1/2inch",
-    type: "گاز",
-    image: "/images/1-1.2-inch-RL.jpg"
-  },
-   { id: 33,
-    name: "1 1/2 '' R L",
-    size: "1 1/2inch",
-    type: "گاز",
-    image: "/images/1-1.2-inc-RL-abkari.jpg"
-  },
-   { id: 34,
-    name: "1 1/2'' ",
-    size: "1 1/2inch",
-    type: "گاز",
-    image: "/images/1-1.2-inch (2).jpg"
-  },
-   { id: 35,
-    name: "1 1/2'' ",
-    size: "1 1/2inch",
-    type: "گاز",
-    image: "/images/1-1.2-inch-abkari (2).jpg"
-  },
-  { id: 36,
-    name: "1 1/4 ''",
-    size: "1 1/4inch",
-    type: "گاز",
-    image: "/images/1-1.4-inch.jpg"
-  },
-  { id: 37,
-    name: "1 1/4 '' ",
-    size: "1 1/4inch",
-    type: "گاز",
-    image: "/images/1-1.4-inch-abkari.jpg"
-  },
-   { id: 38,
-    name: "1 1/4'' ",
-    size: "1 1/4inch",
-    type: "گاز",
-    image: "/images/1-1.4-inch (2).jpg"
-  },
-  { id: 39,
-    name: "1 1/4'' ",
-    size: "1 1/4inch",
-    type: "گاز",
-    image: "/images/1-1.4-inch-abkari (2).jpg"
-  },
+//   { id: 25,
+//     name: "3/8'' F",
+//     size: "3/8inch",
+//     type: "گاز",
+//     image: "/images/3.8-inch-f.jpg"
+//   },
+//    { id: 26,
+//     name: "3/8'' F",
+//     size: "3/8inch",
+//     type: "گاز",
+//     image: "/images/3.8-inch-f-abkari.jpg"
+//   },
+//     { id: 27,
+//     name: "3/8'' F",
+//     size: "3/8inch",
+//     type: "گاز",
+//     image: "/images/3.8-inch (3).jpg"
+//   },
+//    { id: 28,
+//     name: "3/8'' F",
+//     size: "3/8inch",
+//     type: "گاز",
+//     image: "/images/3.8-inch-abkari (2).jpg"
+//   },
+//   { id: 29,
+//     name: "3/8'' F",
+//     size: "3/8inch",
+//     type: "اب",
+//     image: "/images/3.8-inch (4).jpg"
+//   },
+//   { id: 30,
+//     name: "1 1/2'' ",
+//     size: "1 1/2inch",
+//     type: "گاز",
+//     image: "/images/1-1.2-inch.jpg"
+//   },
+//    { id: 31,
+//     name: "1 1/2'' ",
+//     size: "1 1/2inch",
+//     type: "گاز",
+//     image: "/images/1-1.2-inch-abkari.jpg"
+//   },
+//    { id: 32,
+//     name: "1 1/2 '' R L",
+//     size: "1 1/2inch",
+//     type: "گاز",
+//     image: "/images/1-1.2-inch-RL.jpg"
+//   },
+//    { id: 33,
+//     name: "1 1/2 '' R L",
+//     size: "1 1/2inch",
+//     type: "گاز",
+//     image: "/images/1-1.2-inc-RL-abkari.jpg"
+//   },
+//    { id: 34,
+//     name: "1 1/2'' ",
+//     size: "1 1/2inch",
+//     type: "گاز",
+//     image: "/images/1-1.2-inch (2).jpg"
+//   },
+//    { id: 35,
+//     name: "1 1/2'' ",
+//     size: "1 1/2inch",
+//     type: "گاز",
+//     image: "/images/1-1.2-inch-abkari (2).jpg"
+//   },
+//   { id: 36,
+//     name: "1 1/4 ''",
+//     size: "1 1/4inch",
+//     type: "گاز",
+//     image: "/images/1-1.4-inch.jpg"
+//   },
+//   { id: 37,
+//     name: "1 1/4 '' ",
+//     size: "1 1/4inch",
+//     type: "گاز",
+//     image: "/images/1-1.4-inch-abkari.jpg"
+//   },
+//    { id: 38,
+//     name: "1 1/4'' ",
+//     size: "1 1/4inch",
+//     type: "گاز",
+//     image: "/images/1-1.4-inch (2).jpg"
+//   },
+//   { id: 39,
+//     name: "1 1/4'' ",
+//     size: "1 1/4inch",
+//     type: "گاز",
+//     image: "/images/1-1.4-inch-abkari (2).jpg"
+//   },
 
-   { id: 40,
-    name: "2 1/2'' ",
-    size: "2 1/2inch",
-    type: "گاز",
-    image: "/images/2-1.2-inch.jpg"
-  },
-   { id: 41,
-    name: "2 1/2'' ",
-    size: "2 1/2inch",
-    type: "گاز",
-    image: "/images/2-1.2-inch-abkari.jpg"
-  },
-  { id: 42,
-    name: "3 '' F",
-    size: "3 inch",
-    type: "گاز",
-    image: "/images/3-inch.png"
-  },
-  { id: 43,
-    name: "3 '' F",
-    size: "3 inch",
-    type: "گاز",
-    image: "/images/3-inch-abkari.png"
-  },
-  { id: 44,
-    name: "3/8'' F",
-    size: "3/8inch",
-    type: "اب",
-    image: "/images/3.8-inch-w.jpg"
-  },
-  { id: 45,
-    name: "1/2 '' FWT",
-    size: "1/2inch",
-    type: "اب",
-    image: "/images/1.2-inch-wt.jpg"
-  },
-   { id: 46,
-    name: "1/2 '' FWT",
-    size: "1/2inch",
-    type: "اب",
-    image: "/images/1.2-inch-wt-abkari.jpg"
-  },
-  { id: 47,
-    name: "1/2 '' FWT2",
-    size: "1/2inch",
-    type: "اب",
-    image: "/images/1.2-inch-WT2.jpg"
-  },
-  { id: 48,
-    name: "1/2 '' FWT2",
-    size: "1/2inch",
-    type: "اب",
-    image: "/images/1.2-inch-WT2-abkari.jpg"
-  },
-  { id: 49,
-    name: "1/2'' R",
-    size: "1/2inch",
-    type: "اب",
-    image: "/images/1.2-inch-w (2).jpg"
-  },
-   { id: 50,
-    name: "1/2'' FW",
-    size: "1/2inch",
-    type: "اب",
-    image: "/images/1.2-inch-f (2).jpg"
-  },
+//    { id: 40,
+//     name: "2 1/2'' ",
+//     size: "2 1/2inch",
+//     type: "گاز",
+//     image: "/images/2-1.2-inch.jpg"
+//   },
+//    { id: 41,
+//     name: "2 1/2'' ",
+//     size: "2 1/2inch",
+//     type: "گاز",
+//     image: "/images/2-1.2-inch-abkari.jpg"
+//   },
+//   { id: 42,
+//     name: "3 '' F",
+//     size: "3 inch",
+//     type: "گاز",
+//     image: "/images/3-inch.png"
+//   },
+//   { id: 43,
+//     name: "3 '' F",
+//     size: "3 inch",
+//     type: "گاز",
+//     image: "/images/3-inch-abkari.png"
+//   },
+//   { id: 44,
+//     name: "3/8'' F",
+//     size: "3/8inch",
+//     type: "اب",
+//     image: "/images/3.8-inch-w.jpg"
+//   },
+//   { id: 45,
+//     name: "1/2 '' FWT",
+//     size: "1/2inch",
+//     type: "اب",
+//     image: "/images/1.2-inch-wt.jpg"
+//   },
+//    { id: 46,
+//     name: "1/2 '' FWT",
+//     size: "1/2inch",
+//     type: "اب",
+//     image: "/images/1.2-inch-wt-abkari.jpg"
+//   },
+//   { id: 47,
+//     name: "1/2 '' FWT2",
+//     size: "1/2inch",
+//     type: "اب",
+//     image: "/images/1.2-inch-WT2.jpg"
+//   },
+//   { id: 48,
+//     name: "1/2 '' FWT2",
+//     size: "1/2inch",
+//     type: "اب",
+//     image: "/images/1.2-inch-WT2-abkari.jpg"
+//   },
+//   { id: 49,
+//     name: "1/2'' R",
+//     size: "1/2inch",
+//     type: "اب",
+//     image: "/images/1.2-inch-w (2).jpg"
+//   },
+//    { id: 50,
+//     name: "1/2'' FW",
+//     size: "1/2inch",
+//     type: "اب",
+//     image: "/images/1.2-inch-f (2).jpg"
+//   },
   
-   { id: 51,
-    name: "1/2'' FW",
-    size: "1/2inch",
-    type: "اب",
-    image: "/images/1.2-FW-abkari.jpg"
-  },
-  { id: 52,
-    name: "1/2'' FWT2",
-    size: "1/2inch",
-    type: "اب",
-    image: "/images/1.2-fw-t2.jpg"
-  },
-  { id: 53,
-    name: "1/2'' FWT2",
-    size: "1/2inch",
-    type: "اب",
-    image: "/images/1.2-inch-fw-t2-abkari.jpg"
-  },
-   { id: 54,
-    name: "1/2'' FWTL",
-    size: "1/2inch",
-    type: "اب",
-    image: "images/1.2-fw-tl.jpg"
-  },
-   { id: 55,
-    name: "1/2'' FWTL",
-    size: "1/2inch",
-    type: "اب",
-    image: "/images/1.2-fw-tl-abkari.jpg"
-  },
-    { id: 56,
-    name: "1/2 '' R",
-    size: "1/2inch",
-    type: "اب",
-    image: "/images/1.2-inch-w-abkari.jpg"
-  },
-  { id: 57,
-    name: "1/2 ''R",
-    size: "1/2inch",
-    type: "اب",
-    image: "/images/1.2-inch-w.jpg"
-  },
-   { id: 58,
-    name: "3/4 '' F",
-    size: "3/4inch",
-    type: "اب",
-    image: "/images/3.4-inch-w.jpg"
-  },
-   { id: 59,
-    name: "3/4 '' F",
-    size: "3/4inch",
-    type: "اب",
-    image: "/images/3.4-inch-w-abkari.jpg"
-  },
-   { id: 60,
-    name: "3/4 '' F",
-    size: "3/4inch",
-    type: "اب",
-    image: "/images/3.4-inch-w (2).jpg"
-  },
-  { id: 61,
-    name: "3/4 '' F",
-    size: "3/4inch",
-    type: "اب",
-    image: "/images/3.4-inch-w-abkari (2).jpg"
-  },
-  { id: 62,
-    name: "3/4 '' R",
-    size: "3/4inch",
-    type: "اب",
-    image: "/images/3.4-inch-w (3).jpg"
-  },
-  {
-    id:63,
-    name: "1 '' ",
-    size: "1inch",
-    type: "اب",
-    image: "/images/1-inch-w (2).jpg"
-  },
-   {
-    id:64,
-    name: "1 '' RE",
-    size: "1inch",
-    type: "اب",
-    image: "/images/1-inch-w-RE.jpg"
-  },
-   {
-    id:65,
-    name: "1 '' LE",
-    size: "1inch",
-    type: "اب",
-    image: "/images/1-inch-w-2.jpg"
-  },
- { id: 66,
-    name: "1 1/4 ''",
-    size: "1 1/4inch",
-    type: "اب",
-    image: "/images/1-1.4-inch-w-abkari.jpg"
-  },
-  { id: 67,
-    name: "1 1/4 ''",
-    size: "1 1/4inch",
-    type: "اب",
-    image: "/images/1-1.4-inch-w.jpg"
-  },
-   { id: 68,
-    name: "1 1/2 ''",
-    size: "1 1/2inch",
-    type: "اب",
-    image: "/images/1-1.2-inch-w-abkari.jpg"
-  },
-   { id: 69,
-    name: "1 1/2 ''",
-    size: "1 1/2inch",
-    type: "اب",
-    image: "/images/1-1.2-inch-w.jpg"
-  },
-  { id: 70,
-    name: "2 ''",
-    size: "2inch",
-    type: "اب",
-    image: "/images/2-inch-w.jpg"
-  },
+//    { id: 51,
+//     name: "1/2'' FW",
+//     size: "1/2inch",
+//     type: "اب",
+//     image: "/images/1.2-FW-abkari.jpg"
+//   },
+//   { id: 52,
+//     name: "1/2'' FWT2",
+//     size: "1/2inch",
+//     type: "اب",
+//     image: "/images/1.2-fw-t2.jpg"
+//   },
+//   { id: 53,
+//     name: "1/2'' FWT2",
+//     size: "1/2inch",
+//     type: "اب",
+//     image: "/images/1.2-inch-fw-t2-abkari.jpg"
+//   },
+//    { id: 54,
+//     name: "1/2'' FWTL",
+//     size: "1/2inch",
+//     type: "اب",
+//     image: "images/1.2-fw-tl.jpg"
+//   },
+//    { id: 55,
+//     name: "1/2'' FWTL",
+//     size: "1/2inch",
+//     type: "اب",
+//     image: "/images/1.2-fw-tl-abkari.jpg"
+//   },
+//     { id: 56,
+//     name: "1/2 '' R",
+//     size: "1/2inch",
+//     type: "اب",
+//     image: "/images/1.2-inch-w-abkari.jpg"
+//   },
+//   { id: 57,
+//     name: "1/2 ''R",
+//     size: "1/2inch",
+//     type: "اب",
+//     image: "/images/1.2-inch-w.jpg"
+//   },
+//    { id: 58,
+//     name: "3/4 '' F",
+//     size: "3/4inch",
+//     type: "اب",
+//     image: "/images/3.4-inch-w.jpg"
+//   },
+//    { id: 59,
+//     name: "3/4 '' F",
+//     size: "3/4inch",
+//     type: "اب",
+//     image: "/images/3.4-inch-w-abkari.jpg"
+//   },
+//    { id: 60,
+//     name: "3/4 '' F",
+//     size: "3/4inch",
+//     type: "اب",
+//     image: "/images/3.4-inch-w (2).jpg"
+//   },
+//   { id: 61,
+//     name: "3/4 '' F",
+//     size: "3/4inch",
+//     type: "اب",
+//     image: "/images/3.4-inch-w-abkari (2).jpg"
+//   },
+//   { id: 62,
+//     name: "3/4 '' R",
+//     size: "3/4inch",
+//     type: "اب",
+//     image: "/images/3.4-inch-w (3).jpg"
+//   },
+//   {
+//     id:63,
+//     name: "1 '' ",
+//     size: "1inch",
+//     type: "اب",
+//     image: "/images/1-inch-w (2).jpg"
+//   },
+//    {
+//     id:64,
+//     name: "1 '' RE",
+//     size: "1inch",
+//     type: "اب",
+//     image: "/images/1-inch-w-RE.jpg"
+//   },
+//    {
+//     id:65,
+//     name: "1 '' LE",
+//     size: "1inch",
+//     type: "اب",
+//     image: "/images/1-inch-w-2.jpg"
+//   },
+//  { id: 66,
+//     name: "1 1/4 ''",
+//     size: "1 1/4inch",
+//     type: "اب",
+//     image: "/images/1-1.4-inch-w-abkari.jpg"
+//   },
+//   { id: 67,
+//     name: "1 1/4 ''",
+//     size: "1 1/4inch",
+//     type: "اب",
+//     image: "/images/1-1.4-inch-w.jpg"
+//   },
+//    { id: 68,
+//     name: "1 1/2 ''",
+//     size: "1 1/2inch",
+//     type: "اب",
+//     image: "/images/1-1.2-inch-w-abkari.jpg"
+//   },
+//    { id: 69,
+//     name: "1 1/2 ''",
+//     size: "1 1/2inch",
+//     type: "اب",
+//     image: "/images/1-1.2-inch-w.jpg"
+//   },
+//   { id: 70,
+//     name: "2 ''",
+//     size: "2inch",
+//     type: "اب",
+//     image: "/images/2-inch-w.jpg"
+//   },
 
-  { id: 71,
-    name: "2 1/2'' ",
-    size: "2 1/2inch",
-    type: "اب",
-    image: "/images/2-1.2-inch-w.jpg"
-  },
-   { id: 72,
-    name: "3'' ",
-    size: "3 inch",
-    type: "اب",
-    image: "/images/3-inch-w.png"
-  },
+//   { id: 71,
+//     name: "2 1/2'' ",
+//     size: "2 1/2inch",
+//     type: "اب",
+//     image: "/images/2-1.2-inch-w.jpg"
+//   },
+//    { id: 72,
+//     name: "3'' ",
+//     size: "3 inch",
+//     type: "اب",
+//     image: "/images/3-inch-w.png"
+//   },
   
-];
+// ];
 
 
 
@@ -2225,97 +2373,97 @@ const products = [
 
 
 
-document.querySelectorAll(".switcher").forEach(switcher => {
+// document.querySelectorAll(".switcher").forEach(switcher => {
 
-  const tabs = switcher.querySelector(".tabs");
-  const circle = switcher.querySelector(".circle");
-  const items = switcher.querySelectorAll(".item");
+//   const tabs = switcher.querySelector(".tabs");
+//   const circle = switcher.querySelector(".circle");
+//   const items = switcher.querySelectorAll(".item");
 
-  const left = switcher.querySelector(".left");
-  const right = switcher.querySelector(".right");
+//   const left = switcher.querySelector(".left");
+//   const right = switcher.querySelector(".right");
 
 
-  let current = 0;
+//   let current = 0;
 
 
 
 
-function moveCircle(item){
+// function moveCircle(item){
 
-  circle.style.width = item.offsetWidth + "px";
-  circle.style.height = item.offsetHeight + "px";
+//   circle.style.width = item.offsetWidth + "px";
+//   circle.style.height = item.offsetHeight + "px";
 
 
-  circle.style.transform =
-    `translate(${item.offsetLeft - 6}px, ${item.offsetTop - 6}px)`;
+//   circle.style.transform =
+//     `translate(${item.offsetLeft - 6}px, ${item.offsetTop - 6}px)`;
 
-}
+// }
 
 
 
-function activate(index){
+// function activate(index){
 
-  current = index;
+//   current = index;
 
-  items.forEach(item =>
-    item.classList.remove("active")
-  );
+//   items.forEach(item =>
+//     item.classList.remove("active")
+//   );
 
-  const activeItem = items[current];
+//   const activeItem = items[current];
 
-  activeItem.classList.add("active");
+//   activeItem.classList.add("active");
 
 
-  moveCircle(activeItem);
+//   moveCircle(activeItem);
 
 
 
 
-}
+// }
 
-const itemsBox = switcher.querySelector(".items");
+// const itemsBox = switcher.querySelector(".items");
 
 
-  items.forEach((item,index)=>{
+//   items.forEach((item,index)=>{
 
-    item.addEventListener("click",()=>{
+//     item.addEventListener("click",()=>{
 
-      activate(index);
+//       activate(index);
 
-    });
+//     });
 
-  });
+//   });
 
 
- left.addEventListener("click",()=>{
+//  left.addEventListener("click",()=>{
 
-  current--;
+//   current--;
 
-  if(current < 0){
-    current = items.length - 1;
-  }
+//   if(current < 0){
+//     current = items.length - 1;
+//   }
 
-  items[current].click();
+//   items[current].click();
 
-});
+// });
 
 
-right.addEventListener("click",()=>{
+// right.addEventListener("click",()=>{
 
-  current++;
+//   current++;
 
-  if(current >= items.length){
-    current = 0;
-  }
+//   if(current >= items.length){
+//     current = 0;
+//   }
 
-  items[current].click();
+//   items[current].click();
 
-});
+// });
 
 
-  moveCircle(items[0]);
+//   moveCircle(items[0]);
 
-});
+// });
 
 
 
@@ -2327,243 +2475,382 @@ right.addEventListener("click",()=>{
 
 
 
-const productContainer = document.getElementById("productContainer");
+// const productContainer = document.getElementById("productContainer");
 
-let selectedSize = "3/8inch";
-let selectedType = "گاز";
+// let selectedSize = "3/8inch";
+// let selectedType = "گاز";
 
 
-function renderProducts(){
+// function renderProducts(){
 
-    productContainer.innerHTML = "";
+//     productContainer.innerHTML = "";
 
 
-    const filteredProducts = products.filter(product => {
+//     const filteredProducts = products.filter(product => {
 
-        return (
-            product.size === selectedSize &&
-            product.type === selectedType
-        );
+//         return (
+//             product.size === selectedSize &&
+//             product.type === selectedType
+//         );
 
-    });
+//     });
 
     
 
 
-    filteredProducts.forEach(product => {
+//     filteredProducts.forEach(product => {
 
-        productContainer.innerHTML += `
- <div class="product-card " data-id="${product.id}">
-        <div class="product-name-container">
-          <p class="product-name"> ${product.name}</p>
-           <span class="footer-arrow-conatiner product-footer-arrow-conatiner">
-              <svg class="footer-svg product-footer-svg">
-                <use href="#i-arrow-link">
-                  <symbol id="i-arrow-link" viewBox="0 0 10 10">
-                    <path
-                      d="M2.57704 1.25H8.75V7.39044H7.45278V5.43327C7.45278 4.81574 7.46769 4.30777 7.49751 3.90936C7.53728 3.51096 7.55716 3.31175 7.55716 3.31175C7.55716 3.31175 7.42793 3.46614 7.16948 3.7749C6.91103 4.07371 6.56312 4.44223 6.12575 4.88048L2.24901 8.75L1.25 7.76394L5.17147 3.83466C5.60885 3.39641 5.97664 3.05279 6.27485 2.80379C6.57306 2.54482 6.72217 2.41534 6.72217 2.41534C6.72217 2.41534 6.52336 2.43028 6.12575 2.46016C5.72813 2.49004 5.22117 2.50498 4.60487 2.50498H2.57704V1.25Z">
-                    </path>
-                  </symbol>
-                </use>
-              </svg>
-            </span>
-        </div>
-        <img class="product-thumbnail-pic" src="${product.image}" alt="${product.image}">
-      </div>
+//         productContainer.innerHTML += `
+//  <div class="product-card " data-id="${product.id}">
+//         <div class="product-name-container">
+//           <p class="product-name"> ${product.name}</p>
+//            <span class="footer-arrow-conatiner product-footer-arrow-conatiner">
+//               <svg class="footer-svg product-footer-svg">
+//                 <use href="#i-arrow-link">
+//                   <symbol id="i-arrow-link" viewBox="0 0 10 10">
+//                     <path
+//                       d="M2.57704 1.25H8.75V7.39044H7.45278V5.43327C7.45278 4.81574 7.46769 4.30777 7.49751 3.90936C7.53728 3.51096 7.55716 3.31175 7.55716 3.31175C7.55716 3.31175 7.42793 3.46614 7.16948 3.7749C6.91103 4.07371 6.56312 4.44223 6.12575 4.88048L2.24901 8.75L1.25 7.76394L5.17147 3.83466C5.60885 3.39641 5.97664 3.05279 6.27485 2.80379C6.57306 2.54482 6.72217 2.41534 6.72217 2.41534C6.72217 2.41534 6.52336 2.43028 6.12575 2.46016C5.72813 2.49004 5.22117 2.50498 4.60487 2.50498H2.57704V1.25Z">
+//                     </path>
+//                   </symbol>
+//                 </use>
+//               </svg>
+//             </span>
+//         </div>
+//         <img class="product-thumbnail-pic" src="${product.image}" alt="${product.image}">
+//       </div>
        
 
-        `;
+//         `;
 
-    });
+//     });
 
 
 
-    document.querySelectorAll(".product-card")
-    .forEach(card=>{
+//     document.querySelectorAll(".product-card")
+//     .forEach(card=>{
 
-        card.addEventListener("click",()=>{
+//         card.addEventListener("click",()=>{
 
-            const id = card.dataset.id;
+//             const id = card.dataset.id;
 
-           window.location.href = `product.html?id=${id}`;
+//            window.location.href = `product.html?id=${id}`;
 
-        });
+//         });
 
-    });
+//     });
 
-}
+// }
 
 
 
-document.querySelectorAll("[data-size]")
-.forEach(button => {
+// document.querySelectorAll("[data-size]")
+// .forEach(button => {
 
-    button.addEventListener("click",()=>{
+//     button.addEventListener("click",()=>{
 
-        document
-        .querySelectorAll("[data-size]")
-        .forEach(btn=>btn.classList.remove("active"));
+//         document
+//         .querySelectorAll("[data-size]")
+//         .forEach(btn=>btn.classList.remove("active"));
 
 
-        button.classList.add("active");
+//         button.classList.add("active");
 
 
-        selectedSize = button.dataset.size;
+//         selectedSize = button.dataset.size;
 
 
-        renderProducts();
+//         renderProducts();
 
-    });
+//     });
 
-});
+// });
 
 
 
 
 
-document.querySelectorAll("[data-type]")
-.forEach(button => {
+// document.querySelectorAll("[data-type]")
+// .forEach(button => {
 
-    button.addEventListener("click",()=>{
+//     button.addEventListener("click",()=>{
 
 
-        document
-        .querySelectorAll("[data-type]")
-        .forEach(btn=>btn.classList.remove("active"));
+//         document
+//         .querySelectorAll("[data-type]")
+//         .forEach(btn=>btn.classList.remove("active"));
 
 
-        button.classList.add("active");
+//         button.classList.add("active");
 
 
-        selectedType = button.dataset.type;
+//         selectedType = button.dataset.type;
 
 
-        updateSizes();
+//         updateSizes();
 
-        renderProducts();
+//         renderProducts();
 
-    });
+//     });
 
-});
+// });
 
-function updateSizes(){
+// function updateSizes(){
 
-    const sizeButtons =
-    document.querySelectorAll(".size-item");
+//     const sizeButtons =
+//     document.querySelectorAll(".size-item");
 
 
-    sizeButtons.forEach(button=>{
+//     sizeButtons.forEach(button=>{
 
-        const size = button.dataset.size;
+//         const size = button.dataset.size;
 
 
-        const exists = products.some(product => {
+//         const exists = products.some(product => {
 
-            return (
-                product.type === selectedType &&
-                product.size === size
-            );
+//             return (
+//                 product.type === selectedType &&
+//                 product.size === size
+//             );
 
-        });
+//         });
 
 
-        if(exists){
+//         if(exists){
 
-            button.style.display = "block";
+//             button.style.display = "block";
 
-        }else{
+//         }else{
 
-            button.style.display = "none";
+//             button.style.display = "none";
 
-        }
+//         }
 
 
-    });
+//     });
 
 
-    // select first available size
+//     // select first available size
 
-    const firstVisible =
-    [...sizeButtons]
-    .find(button => button.style.display !== "none");
+//     const firstVisible =
+//     [...sizeButtons]
+//     .find(button => button.style.display !== "none");
 
 
-    if(firstVisible){
+//     if(firstVisible){
 
-        sizeButtons.forEach(btn =>
-            btn.classList.remove("active")
-        );
+//         sizeButtons.forEach(btn =>
+//             btn.classList.remove("active")
+//         );
 
 
-        // firstVisible.classList.add("active");
+//         // firstVisible.classList.add("active");
 
-        // selectedSize = firstVisible.dataset.size;
-        const visibleButtons = [...sizeButtons].filter(
-  btn => btn.style.display !== "none"
-);
+//         // selectedSize = firstVisible.dataset.size;
+//         const visibleButtons = [...sizeButtons].filter(
+//   btn => btn.style.display !== "none"
+// );
 
-const firstIndex = sizeButtons
-  ? [...sizeButtons].indexOf(firstVisible)
-  : 0;
+// const firstIndex = sizeButtons
+//   ? [...sizeButtons].indexOf(firstVisible)
+//   : 0;
 
-// reset switcher circle
-const sizeSwitcher = firstVisible.closest(".switcher");
+// // reset switcher circle
+// const sizeSwitcher = firstVisible.closest(".switcher");
 
-if (sizeSwitcher && sizeSwitcher.activate) {
-  sizeSwitcher.activate(firstIndex);
-}
+// if (sizeSwitcher && sizeSwitcher.activate) {
+//   sizeSwitcher.activate(firstIndex);
+// }
 
-selectedSize = firstVisible.dataset.size;
-
-    }
-
-}
-
-
-// first load
-renderProducts();
-updateSizes();
-
-gsap.to(".fa-logo",{
-  opacity:0,
-  scrollTrigger: {
-        trigger: ".company-purpose-container",
-        start: "top top",
-        end: "bottom center",
-        scrub: 1.2,
-      },
-
-})
-
-
-
-
-
-const hamburgerMenu = document.querySelector(".hamburger-menu");
-const menuToggle = document.getElementById("menu__toggle");
-
-function resetMenu() {
-  menuToggle.checked = false;
-
-  hamburgerMenu.style.width = "97%";
-  hamburgerMenu.style.height = "7vh";
-  hamburgerMenu.style.margin = "3% 0 0 1%";
-}
-
-// Handle menu toggle
-menuToggle.addEventListener("change", function () {
-  if (this.checked) {
-    hamburgerMenu.style.width = "100%";
-    hamburgerMenu.style.height = "100vh";
-    hamburgerMenu.style.margin = "0";
-  } else {
-    resetMenu();
+// selectedSize = firstVisible.dataset.size;
+
+//     }
+
+// }
+
+
+// // first load
+// renderProducts();
+// updateSizes();
+
+// gsap.to(".fa-logo",{
+//   opacity:0,
+//   scrollTrigger: {
+//         trigger: ".company-purpose-container",
+//         start: "top top",
+//         end: "bottom center",
+//         scrub: 1.2,
+//       },
+
+// })
+
+
+
+
+
+// const hamburgerMenu = document.querySelector(".hamburger-menu");
+// const menuToggle = document.getElementById("menu__toggle");
+
+// function resetMenu() {
+//   menuToggle.checked = false;
+
+//   hamburgerMenu.style.width = "97%";
+//   hamburgerMenu.style.height = "7vh";
+//   hamburgerMenu.style.margin = "3% 0 0 1%";
+// }
+
+// // Handle menu toggle
+// menuToggle.addEventListener("change", function () {
+//   if (this.checked) {
+//     hamburgerMenu.style.width = "100%";
+//     hamburgerMenu.style.height = "100vh";
+//     hamburgerMenu.style.margin = "0";
+//   } else {
+//     resetMenu();
+//   }
+// });
+
+// // Reset menu when clicking a link
+// document.querySelectorAll(".menu__item").forEach(link => {
+//   link.addEventListener("click", () => {
+//     resetMenu();
+//   });
+// });
+
+
+
+const products = [
+  {
+    id: 1,
+    title: "شیر توپی",
+    size:  '1½"',
+    image: "/images/1-1.2-inch.jpg",
+    features: ["گاز", "بدون آبکاری"],
+    link: "/product.html?id=1"
+  },
+  {
+    id: 2,
+    title: "شیر توپی",
+    size: '1¼"',
+    image: "/images/1-1.4-inch.jpg",
+    features: ["گاز", "بدون آبکاری"],
+    link: "/product.html?id=2"
+  },
+  {
+    id: 3,
+    title: "شیر گازی",
+    size: '1"',
+    image: "/images/1-inch.jpg",
+    features: ["گاز", "بدون آبکاری"],
+    link: "/product.html?id=3"
+  },
+  {
+    id: 4,
+    title: "شیر برنجی",
+    size: '½"',
+    image: "/images/1.2-inch-f.jpg",
+    features: ["آب", "بدون آبکاری"],
+    link: "/product.html?id=4"
+  },
+  {
+    id: 5,
+    title: "شیر توپی",
+    size:  '½"',
+    image: "/images/1.2-inch.jpg",
+    features: ["گاز", "بدون آبکاری"],
+    link: "/product.html?id=1"
+  },
+  {
+    id: 6,
+    title: "شیر توپی",
+    size: '2½"',
+    image: "/images/2-1.2-inch-abkari.jpg",
+    
+    features: ["گاز", "با آبکاری"],
+    link: "/product.html?id=2"
+  },
+  {
+    id: 7,
+    title: "شیر گازی",
+    size: '2½"',
+    image: "/images/2-1.2-inch.jpg",
+    features: ["گاز", "بدون آبکاری"],
+    link: "/product.html?id=3"
+  },
+  {
+    id: 8,
+    title: "شیر برنجی",
+    size: '2"',
+    image: "/images/2-inch.jpg",
+    features: ["آب", "بدون آبکاری"],
+    link: "/product.html?id=4"
   }
-});
 
-// Reset menu when clicking a link
-document.querySelectorAll(".menu__item").forEach(link => {
-  link.addEventListener("click", () => {
-    resetMenu();
-  });
-});
+  
+];
+
+const logoGrid = document.querySelector(".logo-grid");
+
+
+function createProductCard(product) {
+  return `
+    <article class="logo-card">
+      <div class="logo-card-inner-container">
+
+        <div class="product-image-card-wrapper">
+          <img src="${product.image}" alt="${product.title}">
+        </div>
+
+        <div class="product-info-wrapper">
+          <div>
+            <div class="product-info">
+              <span class="accent-line"></span>
+
+              <div class="product-text">
+                <h2>${product.title}</h2>
+                <p>${product.size}</p>
+              </div>
+            </div>
+
+            <div class="product-features">
+
+              <div class="feature-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C10 7 5 10 7 16c-2-1-3-3-3-5-4 6 0 12 7 12s11-6 7-12c0 3-2 4-3 5 2-6-1-10-3-14z"/>
+                </svg>
+                <span>${product.features[0]}</span>
+              </div>
+
+              <span class="feature-divider"></span>
+
+              <div class="feature-badge">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2">
+                  <path d="M12 2 2 7l10 5 10-5-10-5Z"/>
+                  <path d="m2 12 10 5 10-5"/>
+                  <path d="m2 17 10 5 10-5"/>
+                </svg>
+                <span>${product.features[1]}</span>
+              </div>
+
+            </div>
+          </div>
+
+          <a href="${product.link}" class="product-show-more-btn">
+            مشاهده اطلاعات
+          </a>
+
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+
+function renderProducts() {
+  logoGrid.innerHTML = products
+    .map(product => createProductCard(product))
+    .join("");
+}
+
+renderProducts();
+

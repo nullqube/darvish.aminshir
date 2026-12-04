@@ -4,10 +4,124 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="src/aboutus.css">
+    <link rel="stylesheet" href="src/header-glass-1.css">
+    <link rel="stylesheet" href="src/footer.css">
     <link rel="stylesheet" href="src/font.css">
     <title>AboutUs</title>
 </head>
 <body>
+
+     
+<header class="hero-header">
+
+  <a href="/" class="header-logo" aria-label="Home">
+    <img src="./public/images/amin-shir-white-logo.png" alt="Amin Shir">
+  </a>
+
+  <nav class="header-nav">
+
+    <div class="header-nav-item">
+      <a href="/index.html" data-home-link>صفحه اصلی</a>
+      <a href="/aboutus">درباره ما</a>
+      <a href="/shop.html">محصولات</a>
+      <a href="https://online.fliphtml5.com/aminshir/Aminshir-1">کاتالوگ</a>
+      <a href="/contactus.html">تماس با ما</a>
+    </div>
+
+    <!-- Desktop Language -->
+    <div class="language-wrapper">
+
+      <button class="language" id="languageBtn" aria-expanded="false">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3.5 12h17M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-6.5-3.5-9S9.6 5.5 12 3Z"/>
+        </svg>
+        <span id="currentLanguage">FA</span>
+        <svg class="chevron" viewBox="0 0 12 12">
+          <path d="m2 4 4 4 4-4"/>
+        </svg>
+      </button>
+
+      <div class="language-dropdown" id="languageDropdown">
+
+        <button class="language-option active" data-lang="fa">
+          <span>فارسی</span>
+          <span>FA</span>
+        </button>
+
+        <button class="language-option" data-lang="en">
+          <span>English</span>
+          <span>EN</span>
+        </button>
+
+        <button class="language-option" data-lang="ar">
+          <span>العربية</span>
+          <span>AR</span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button class="mobile-menu-btn" id="openMenu" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </nav>
+
+</header>
+
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Mobile Sidebar -->
+<aside class="mobile-sidebar" id="mobileSidebar">
+
+  <div class="sidebar-header">
+    <img src="./public/images/amin-shir-white-logo.png" alt="Amin Shir">
+
+    <button class="close-sidebar" id="closeMenu" aria-label="Close menu">
+      &times;
+    </button>
+  </div>
+
+  <nav class="sidebar-links">
+    <a href="/index.html" data-i18n="home">صفحه اصلی</a>
+    <a href="/aboutus" data-i18n="about">درباره ما</a>
+    <a href="/shop.html" data-i18n="products">محصولات</a>
+    <a href="https://online.fliphtml5.com/aminshir/Aminshir-1" data-i18n="catalog">کاتالوگ</a>
+    <a href="/contactus.html" data-i18n="contact">تماس با ما</a>
+  </nav>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-language">
+    <h4 data-i18n="language">انتخاب زبان</h4>
+
+    <button class="language-option active" data-lang="fa">
+      <span>فارسی</span>
+      <span>FA</span>
+    </button>
+
+    <button class="language-option" data-lang="en">
+      <span>English</span>
+      <span>EN</span>
+    </button>
+
+    <button class="language-option" data-lang="ar">
+      <span>العربية</span>
+      <span>AR</span>
+    </button>
+  </div>
+
+</aside>
+
+
+
     <!-- ------ hero ------- -->
 
     <div class="aboutus-hero">
@@ -59,16 +173,32 @@
             <!-- Item 2: Gear -->
             <div class="stat-item" data-index="2">
                 <div class="stat-icon">
-                    <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M32 22C28.686 22 26 24.686 26 28C26 31.314 28.686 34 32 34C35.314 34 38 31.314 38 28C38 24.686 35.314 22 32 22Z" 
-                              stroke="#C9A96E" stroke-width="2.5" fill="none"/>
-                        <path d="M32 14V18M32 38V42M14 28H18M46 28H50M19.5 19.5L22.3 22.3M41.7 41.7L44.5 44.5M19.5 36.5L22.3 33.7M41.7 14.3L44.5 17.1" 
-                              stroke="#C9A96E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                        <path d="M24 8L26 12M40 8L38 12M8 24L12 26M8 32L12 30M24 48L26 44M40 48L38 44M56 24L52 26M56 32L52 30" 
-                              stroke="#C9A96E" stroke-width="2" fill="none" stroke-linecap="round"/>
-                        <path d="M20 10L22 14L26 12L28 16L32 14L36 16L40 14L42 10L46 12L44 16L48 20L44 22L46 26L44 30L48 34L44 36L46 40L42 42L44 46L40 44L38 48L34 46L30 48L26 46L22 48L20 44L16 46L18 42L14 40L16 36L12 34L16 30L14 26L16 22L12 20L16 18L14 14L18 12L20 10Z" 
-                              stroke="#C9A96E" stroke-width="2" fill="none" stroke-linejoin="round"/>
-                    </svg>
+                    
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <g stroke="#B58A4A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Gas flame -->
+    <path d="M120 23C108 42 110 52 120 62C132 48 137 38 132 25C151 45 158 61 151 76C145 91 132 98 120 98C103 98 90 85 90 69C90 58 98 44 120 23Z"/>
+    <path d="M120 57C112 70 112 77 120 83C128 76 129 68 120 57Z" fill="#B58A4A" stroke="none"/>
+    <!-- Valve body -->
+    <path d="M82 112H158V151H82Z"/>
+    <path d="M82 122H55V141H82"/>
+    <path d="M158 122H185V141H158"/>
+    <path d="M55 116V147M185 116V147"/>
+    <!-- Valve handle -->
+    <path d="M120 112V96"/>
+    <path d="M91 96H149"/>
+    <path d="M102 96V86H138V96"/>
+    <!-- Bottom connector -->
+    <path d="M105 151V166H135V151"/>
+    <path d="M96 166H144V180H96Z"/>
+    <!-- Industrial details -->
+    <path d="M105 181V190M135 181V190"/>
+  </g>
+  <path d="M68 204H172" stroke="#B58A4A" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="55" cy="204" r="3" fill="#B58A4A"/>
+  <circle cx="185" cy="204" r="3" fill="#B58A4A"/>
+</svg>
+
                 </div>
                 <div class="stat-text">
                     تخصص در تولید<br>شیرآلات گازی
@@ -129,6 +259,7 @@
     <!-- ------ company-purpose ------ -->
 
     <div class="company-purpose-container">
+      <div class="company-perpose-wrapper">
 
       <div class="company-purpose-picture" >
         <div class="div-1" style="width: 100%; height: 100vh;">
@@ -160,10 +291,8 @@
                   <img style="height:4vh ;" class="company-purpose-img" src="src/images/standard-logo-bg-removed.png"
                     alt="">
                 </div>
-                <p class="company-purpose-li-titel">رعایت کامل استانداردهای ملی و بین‌المللی</p>
-                <p class="company-purpose-li-describe"> امین شیر با افتخار دارای گواهی استاندارد ملی ایران (ISIRI) است.
-                  این استاندارد به معنای تعهد محصول به الزامات کیفی و ایمنی تعیین شده توسط سازمان ملی استاندارد ایران
-                  است و برای هر محصولی که در داخل کشور تولید و عرضه می‌شود، از اهمیت بالایی برخوردار است</p>
+                <p class="company-purpose-li-titel">بیش از هفت دهه تجربه، یک تعهد ماندگار</p>
+                <p class="company-purpose-li-describe"> از سال ۱۳۳۱ تا امروز، درویش پایا با تکیه بر تجربه صنعتی، دانش فنی و تعهد به کیفیت، در مسیر تولید شیرآلات گازی قابل اعتماد گام برداشته است.</p>
                 <div class="divide-line"></div>
               </div>
 
@@ -182,11 +311,9 @@
                   </svg>
                   <img style="height:4vh ;" class="company-purpose-img2" src="src/images/logo.png" alt="">
                 </div>
-                <p class="company-purpose-li-titel company-purpose-li-titel2">طول عمر و دوام فوق‌العاده برای عملکرد
+                <p class="company-purpose-li-titel company-purpose-li-titel2">ریشه در تجربه، حرکت به سوی آینده
                   پایدار</p>
-                <p class="company-purpose-li-describe"> یکی از مهم‌ترین مزایای استفاده از شیرگازی امین شیر، طول عمر و
-                  دوام بی‌نظیر آن است. مقاومت بالای این شیرآلات در برابر خوردگی، زنگ‌زدگی و فرسایش حتی در مواجهه با
-                  شرایط آب و هوایی متنوع و سیالات گوناگون، آن را از بسیاری از رقبا متمایز می‌کند.</p>
+                <p class="company-purpose-li-describe"> درویش پایا از سال ۱۳۳۱ با تکیه بر دانش فنی، نوآوری در فرآیندهای تولید و پایبندی به کیفیت، همواره در تلاش بوده است محصولاتی مطمئن و بادوام برای صنعت تأسیسات و تجهیزات گازسوز ارائه دهد.</p>
                 <div class="divide-line"></div>
               </div>
             </li>
@@ -202,24 +329,198 @@
                       d="M1 32.653V39h6.347v1H0v-7.347zm39 0V40h-7.347v-1H39v-6.347zM7.347 0v1H1v6.347H0V0zM40 0v7.347h-1V1h-6.347V0z">
                     </path>
                   </svg>
-                  <img style="height:4vh ;" class="company-purpose-img3" src="src/images/dollar-sign.png" alt="">
+                  <img style="height:4vh ;" class="company-purpose-img3" src="images/Black Star Award Badge.png" alt="">
                 </div>
-                <p class="company-purpose-li-titel company-purpose-li-titel3">قیمت رقابتی و ارزش خرید</p>
-                <p class="company-purpose-li-describe"> امین شیر با بهره‌وری در فرآیندهای تولید و بومی‌سازی بخش عمده‌ای
-                  از تولید، توانسته محصولی با کیفیت هم‌رده یا حتی بالاتر از بسیاری از برندهای خارجی را با قیمتی بسیار
-                  مناسب‌تر عرضه کند. این توانایی در ارائه کیفیت بالا در کنار قیمت رقابتی، ارزش خرید بالایی را برای
-                  شیرگازی امین شیر ایجاد کرده است.</p>
+                <p class="company-purpose-li-titel company-purpose-li-titel3">کیفیت، حاصل سال‌ها تجربه و تخصص</p>
+                <p class="company-purpose-li-describe"> بیش از هفت دهه فعالیت صنعتی، سرمایه ارزشمند درویش پایاست. ما با بهره‌گیری از تجربه، مهندسی دقیق و توجه به استانداردهای تولید، در مسیر ساخت محصولاتی باکیفیت، ایمن و قابل اعتماد گام برمی‌داریم.</p>
               </div>
             </li>
           </ul>
         </div>
 
       </div>
+
+      </div>
+
     </div>
+
+     <div>
+    <footer class="amin-footer">
+     <div class="hero-bg"></div>
+
+    <div class="footer-main">
+
+        <!-- Brand column -->
+        <div class="footer-brand">
+
+            <div class="footer-logo">امین شیر</div>
+
+            <div class="footer-established">
+                تاسیس ۱۳۳۱
+            </div>
+
+            <h2 class="footer-slogan">
+                مهندسی جریان؛
+                <span>اعتماد در هر اتصال؛</span>
+            </h2>
+
+            <p class="footer-description">
+                تولید شیرآلات گازی باکیفیت، به همراه قدرت مهندسی و کیفیت ماندگار
+            </p>
+
+            <div class="footer-socials">
+
+               <!-- WhatsApp -->
+<a href="https://wa.me/989XXXXXXXXX" class="social-link"
+   aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.52 3.48A11.87 11.87 0 0 0 12.06 0C5.48 0 .13 5.35.13 11.93c0 2.1.55 4.15 1.6 5.96L.03 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.48-8.42ZM12.06 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.88 9.88 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.95 9.92Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.48-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.07-.8.37-.28.3-1.05 1.02-1.05 2.49s1.08 2.89 1.23 3.09c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
+    </svg>
+</a>
+
+<!-- Email -->
+<a href="mailto:info@aminshir.co.ir" class="social-link"
+   aria-label="Email">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
+    </svg>
+</a>
+
+                <a href="#" class="social-link" aria-label="Telegram">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21.8 3.4a1.5 1.5 0 0 0-1.6-.2L2.1 10.1c-1.2.5-1.2 2.2.1 2.6l4.6 1.5 1.7 5.3c.4 1.1 1.8 1.3 2.5.4l2.5-3.1 4.7 3.5c1 .7 2.4.2 2.6-1L23 5c.1-.6-.4-1.3-1.2-1.6ZM9 13.8l8.9-7.3-7.3 8.7-.5 3.1-1.1-3.6Z"/>
+                    </svg>
+                </a>
+
+                <a href="#" class="social-link" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm4.5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/>
+                    </svg>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Quick access -->
+        <div class="footer-column">
+
+            <h3 class="footer-heading">دسترسی سریع</h3>
+
+            <nav class="footer-links">
+                <a href="/">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    صفحه اصلی
+                </a>
+
+                <a href="/aboutus.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    درباره ما
+                </a>
+
+                <a href="/shop.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    محصولات
+                </a>
+
+                <a href="https://online.fliphtml5.com/aminshir/Aminshir-1">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    کاتالوگ
+                </a>
+            </nav>
+
+        </div>
+
+        <!-- Products -->
+        <div class="footer-column">
+
+            <h3 class="footer-heading">محصولات</h3>
+
+            <nav class="footer-links">
+                <a href="/shop.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    شیرآلات گازی
+                </a>
+
+                <a href="/shop.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    مشخصات فنی
+                </a>
+
+                <a href="/shop.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    استانداردها
+                </a>
+            </nav>
+
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-column">
+
+            <h3 class="footer-heading">ارتباط با ما</h3>
+
+            <nav class="footer-links">
+                <a href="/contactus.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    تماس با ما
+                </a>
+
+                <a href="/aboutus.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    نشانی کارخانه
+                </a>
+
+                <a href="#">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    شبکه های اجتماعی
+                </a>
+            </nav>
+
+        </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+
+        <div class="footer-copyright">
+            تمامی حقوق محفوظ است ۱۴۰۵
+        </div>
+
+        <div class="footer-signature">
+            <i></i>
+            کیفیت، میراث ماندگار ماست
+        </div>
+
+    </div>
+
+   </footer>
+  </div>
 
 
      <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script src="./src/aboutus.js"></script>
+    <script src="/src/header-glass.js"></script>
 </body>
 </html>

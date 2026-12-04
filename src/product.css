@@ -66,6 +66,13 @@
 }
 }
 
+.table {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+}
+
 .product-container {
     width: 100%;
     display: flex;
@@ -261,11 +268,11 @@
 }
 
      .faq-question:hover {
-      color: #d84903;
+      color: #f1262e;
      }
 
     .faq-item.active .faq-question {
-  color: #d84903;
+  color: #f1262e;
 }
 
     .faq-answer {
@@ -275,7 +282,7 @@
       transition: all 0.4s ease;
       padding: 0 20px;
       line-height: 1.6;
-      color: #d84903;
+      color: #f1262e;
       font-family: VazirBold;
   text-align: end;
   font-size: 1.1rem;
@@ -291,7 +298,7 @@
       transition: all 0.4s ease;
       padding: 0 20px;
       line-height: 1.6;
-      color: #d84903;
+      color: #f1262e;
       font-family: VazirBold;
   text-align: end;
   font-size: 1rem;
@@ -325,7 +332,7 @@
 
 /* Base table styling */
 .responsive-table {
-  width: 100%;
+  width: 87%;
   border-collapse: collapse;
   min-width: 900px;
   font-family: Arial, sans-serif;
@@ -394,6 +401,7 @@
 .product-top-container {
   width: 100%;
   display: flex;
+  background-color: white;
 }
 
 @media (max-width: 1301px){
@@ -455,7 +463,14 @@
 }
 
 .responsive-table thead th {
-  background-color: #d84903;
+  background-color:#f1262e;
   font-weight: bold;
   color: white;
+}
+
+@media (max-width: 775px) {
+    table td:nth-child(1),
+    table td:nth-child(2) {
+        display: none;
+    }
 }

@@ -3,24 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/src/shop.css">
+    <link rel="stylesheet" href="/src/shop2.css">
     <link rel="stylesheet" href="/src/filter.css">
+      <link rel="stylesheet" href="src/header-glass-1.css">
+  <link rel="stylesheet" href="src/footer.css">
+  <link rel="stylesheet" href="src/font.css">
     <title>AMINSHIR</title>
 </head>
 <body>
-      <div class="company-product-wrapper">
-    <div class="company-product-titel">
-    <h2 class="our-product-text">محصولات ما</h2>
-    <div class="our-product-line"></div>
+
+<header class="hero-header">
+
+  <a href="/" class="header-logo" aria-label="Home">
+    <img src="./public/images/amin-shir-white-logo.png" alt="Amin Shir">
+  </a>
+
+  <nav class="header-nav">
+
+    <div class="header-nav-item">
+      <a href="/index.html" data-home-link>صفحه اصلی</a>
+      <a href="/aboutus">درباره ما</a>
+      <a href="/shop.html">محصولات</a>
+      <a href="https://online.fliphtml5.com/aminshir/Aminshir-1">کاتالوگ</a>
+      <a href="/contactus.html">تماس با ما</a>
     </div>
+
+    <!-- Desktop Language -->
+    <div class="language-wrapper">
+
+      <button class="language" id="languageBtn" aria-expanded="false">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3.5 12h17M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-6.5-3.5-9S9.6 5.5 12 3Z"/>
+        </svg>
+        <span id="currentLanguage">FA</span>
+        <svg class="chevron" viewBox="0 0 12 12">
+          <path d="m2 4 4 4 4-4"/>
+        </svg>
+      </button>
+
+      <div class="language-dropdown" id="languageDropdown">
+
+        <button class="language-option active" data-lang="fa">
+          <span>فارسی</span>
+          <span>FA</span>
+        </button>
+
+        <button class="language-option" data-lang="en">
+          <span>English</span>
+          <span>EN</span>
+        </button>
+
+        <button class="language-option" data-lang="ar">
+          <span>العربية</span>
+          <span>AR</span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button class="mobile-menu-btn" id="openMenu" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </nav>
+
+</header>
+
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Mobile Sidebar -->
+<aside class="mobile-sidebar" id="mobileSidebar">
+
+  <div class="sidebar-header">
+    <img src="./public/images/amin-shir-white-logo.png" alt="Amin Shir">
+
+    <button class="close-sidebar" id="closeMenu" aria-label="Close menu">
+      &times;
+    </button>
+  </div>
+
+  <nav class="sidebar-links">
+    <a href="/index.html" data-i18n="home">صفحه اصلی</a>
+    <a href="/aboutus" data-i18n="about">درباره ما</a>
+    <a href="/shop.html" data-i18n="products">محصولات</a>
+    <a href="https://online.fliphtml5.com/aminshir/Aminshir-1" data-i18n="catalog">کاتالوگ</a>
+    <a href="/contactus.html" data-i18n="contact">تماس با ما</a>
+  </nav>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-language">
+    <h4 data-i18n="language">انتخاب زبان</h4>
+
+    <button class="language-option active" data-lang="fa">
+      <span>فارسی</span>
+      <span>FA</span>
+    </button>
+
+    <button class="language-option" data-lang="en">
+      <span>English</span>
+      <span>EN</span>
+    </button>
+
+    <button class="language-option" data-lang="ar">
+      <span>العربية</span>
+      <span>AR</span>
+    </button>
+  </div>
+
+</aside>
+
+      <div class="company-product-wrapper">
+        <img class="gold-ornament" src="/public/images/Gold Circular Wave Emblem.png" alt="">
+
     <div class="product-filter">
 
 
-<div class="switcher custom-switcher-margin">
+<div class="switcher ">
 
   <button class="arrow left">‹</button>
 
-  <div class="tabs">
+  <div class="tabs number">
  
     <div class="circle"></div>
 
@@ -42,11 +152,11 @@
 </div>
 
 
-<div class="switcher custom2-switcher-margin">
+<div class="switcher type-switcher ">
 
   <button class="arrow left">‹</button>
 
-  <div class="tabs">
+  <div class="tabs type-tabs">
     <div class="circle"></div>
 
    
@@ -61,9 +171,216 @@
     </div>
 
 
-    <div class="product-container" id="productContainer"></div>
+    <div class="product-container logo-grid" id="productContainer"></div>
   </div>
 
-<script type="module" src="/src/shop.js"></script>
+   
+      <div>
+    <footer class="amin-footer">
+     <div class="hero-bg"></div>
+
+    <div class="footer-main">
+
+        <!-- Brand column -->
+        <div class="footer-brand">
+
+            <div class="footer-logo">امین شیر</div>
+
+            <div class="footer-established">
+                تاسیس ۱۳۳۱
+            </div>
+
+            <h2 class="footer-slogan">
+                مهندسی جریان؛
+                <span>اعتماد در هر اتصال؛</span>
+            </h2>
+
+            <p class="footer-description">
+                تولید شیرآلات گازی باکیفیت، به همراه قدرت مهندسی و کیفیت ماندگار
+            </p>
+
+            <div class="footer-socials">
+
+               <!-- WhatsApp -->
+<a href="https://wa.me/989XXXXXXXXX" class="social-link"
+   aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.52 3.48A11.87 11.87 0 0 0 12.06 0C5.48 0 .13 5.35.13 11.93c0 2.1.55 4.15 1.6 5.96L.03 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.48-8.42ZM12.06 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.88 9.88 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.95 9.92Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.48-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.07-.8.37-.28.3-1.05 1.02-1.05 2.49s1.08 2.89 1.23 3.09c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
+    </svg>
+</a>
+
+<!-- Email -->
+<a href="mailto:info@aminshir.co.ir" class="social-link"
+   aria-label="Email">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
+    </svg>
+</a>
+
+                <a href="#" class="social-link" aria-label="Telegram">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21.8 3.4a1.5 1.5 0 0 0-1.6-.2L2.1 10.1c-1.2.5-1.2 2.2.1 2.6l4.6 1.5 1.7 5.3c.4 1.1 1.8 1.3 2.5.4l2.5-3.1 4.7 3.5c1 .7 2.4.2 2.6-1L23 5c.1-.6-.4-1.3-1.2-1.6ZM9 13.8l8.9-7.3-7.3 8.7-.5 3.1-1.1-3.6Z"/>
+                    </svg>
+                </a>
+
+                <a href="#" class="social-link" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm4.5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/>
+                    </svg>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Quick access -->
+        <div class="footer-column">
+
+            <h3 class="footer-heading">دسترسی سریع</h3>
+
+            <nav class="footer-links">
+                <a href="/">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    صفحه اصلی
+                </a>
+
+                <a href="/aboutus.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    درباره ما
+                </a>
+
+                <a href="/shop.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    محصولات
+                </a>
+
+                <a href="https://online.fliphtml5.com/aminshir/Aminshir-1">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    کاتالوگ
+                </a>
+            </nav>
+
+        </div>
+
+        <!-- Products -->
+        <div class="footer-column">
+
+            <h3 class="footer-heading">محصولات</h3>
+
+            <nav class="footer-links">
+                <a href="/shop.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    شیرآلات گازی
+                </a>
+
+                <a href="/shop.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    مشخصات فنی
+                </a>
+
+                <a href="/shop.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    استانداردها
+                </a>
+            </nav>
+
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-column">
+
+            <h3 class="footer-heading">ارتباط با ما</h3>
+
+            <nav class="footer-links">
+                <a href="/contactus.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    تماس با ما
+                </a>
+
+                <a href="/aboutus.html">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    نشانی کارخانه
+                </a>
+
+                <a href="#">
+                    <svg viewBox="0 0 12 12" fill="none">
+                        <path d="M4 1L9 6L4 11" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    شبکه های اجتماعی
+                </a>
+            </nav>
+
+        </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+
+        <div class="footer-copyright">
+            تمامی حقوق محفوظ است ۱۴۰۵
+        </div>
+
+        <div class="footer-signature">
+            <i></i>
+            کیفیت، میراث ماندگار ماست
+        </div>
+
+    </div>
+
+   </footer>
+  </div>
+ 
+
+<script src="/src/header-glass.js"></script>
+<script type="module" src="/src/shop2.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const elements = document.querySelectorAll(
+        ".gold-ornament, .product-filter"
+    );
+
+    const footer = document.querySelector(".amin-footer");
+
+    if (!footer || elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+        ([entry]) => {
+
+            elements.forEach(element => {
+                element.classList.toggle(
+                    "behind-footer",
+                    entry.isIntersecting
+                );
+            });
+
+        },
+        {
+            threshold: 0
+        }
+    );
+
+    observer.observe(footer);
+
+});
+</script>
 </body>
 </html>

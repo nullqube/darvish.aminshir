@@ -1,10 +1,10 @@
 gsap.registerPlugin(ScrollTrigger);
 // ------------ baner -------------
 
-    const items = document.querySelectorAll('.stat-item');
+    const items1 = document.querySelectorAll('.stat-item');
     const separators = document.querySelectorAll('.separator');
 
-    gsap.set(items, { opacity: 0, y: 30 });
+    gsap.set(items1, { opacity: 0, y: 30 });
     gsap.set(separators, { opacity: 0, scaleY: 0 });
 
     const tl = gsap.timeline({
@@ -106,84 +106,213 @@ const translateY3 =
   window.innerWidth < 403 ? -51 :
   window.innerWidth < 555 ? -52 :
   -58;
-window.addEventListener('scroll', () => {
-  progress = getSectionScrollProgress(section);
-  console.log(progress); // 0 → 1 within this section
-  li1.style.opacity = '0.3';
-  li2.style.opacity = '0.3';
-  li3.style.opacity = '0.3';
+// window.addEventListener('scroll', () => {
+//   progress = getSectionScrollProgress(section);
+//   console.log(progress); // 0 → 1 within this section
+//   li1.style.opacity = '0.3';
+//   li2.style.opacity = '0.3';
+//   li3.style.opacity = '0.3';
 
-  // div1.style.transform = 'translateY(0)';
-  // div2.style.transform = 'translateY(0)';
-//   div1.style.transform = 'translateY(0)';
-//   div2.style.transform = 'translateY(0)';
-//   div3.style.transform = 'translateY(0)';
+//   // div1.style.transform = 'translateY(0)';
+//   // div2.style.transform = 'translateY(0)';
+// //   div1.style.transform = 'translateY(0)';
+// //   div2.style.transform = 'translateY(0)';
+// //   div3.style.transform = 'translateY(0)';
+
+//   if (progress > 0.2 && progress < 0.4) {
+//     li1.style.opacity = '1';
+//     companyWrapper.style.transform = `translateY(${translateY}rem)`;
+
+//     companyTitel.classList.add("fade-in");
+//     companyImage.classList.add("fade-in");
+//     companyNumber.classList.add("fade-in");
+//     companySvg.classList.add("rotate-in");
+
+//     companyTitel2.classList.remove("fade-in");
+//     companyImage2.classList.remove("fade-in");
+//     companyNumber2.classList.remove("fade-in");
+//     companySvg2.classList.remove("rotate-in");
+
+//     companyTitel3.classList.remove("fade-in");
+//     companyImage3.classList.remove("fade-in");
+//     companyNumber3.classList.remove("fade-in");
+//     companySvg3.classList.remove("rotate-in");
+
+//   } else if (progress > 0.4 && progress < 0.6) {
+//     li2.style.opacity = '1';
+//     companyWrapper.style.transform = `translateY(${translateY2}rem)`;
+//     // div1.style.transform = `translateY(${translateYPic}vh)`;
+//     // div2.style.transform = `translateY(${translateYPic}vh)`;
+
+//     companyTitel.classList.remove("fade-in");
+//     companyImage.classList.remove("fade-in");
+//     companyNumber.classList.remove("fade-in");
+//     companySvg.classList.remove("rotate-in");
+
+//     companyTitel2.classList.add("fade-in");
+//     companyImage2.classList.add("fade-in");
+//     companyNumber2.classList.add("fade-in");
+//     companySvg2.classList.add("rotate-in");
+
+//     companyTitel3.classList.remove("fade-in");
+//     companyImage3.classList.remove("fade-in");
+//     companyNumber3.classList.remove("fade-in");
+//     companySvg3.classList.remove("rotate-in");
+
+
+//   } else if (progress >= 0.6) {
+//     li3.style.opacity = '1';
+//     companyWrapper.style.transform = `translateY(${translateY3}rem)`;
+//     div3.style.transform = `translateY(${translateYPic * 2}vh)`;
+
+//     companyTitel.classList.remove("fade-in");
+//     companyImage.classList.remove("fade-in");
+//     companyNumber.classList.remove("fade-in");
+//     companySvg.classList.remove("rotate-in");
+
+//     companyTitel2.classList.remove("fade-in");
+//     companyImage2.classList.remove("fade-in");
+//     companyNumber2.classList.remove("fade-in");
+//     companySvg2.classList.remove("rotate-in");
+
+//     companyTitel3.classList.add("fade-in");
+//     companyImage3.classList.add("fade-in");
+//     companyNumber3.classList.add("fade-in");
+//     companySvg3.classList.add("rotate-in");
+
+
+//   }
+// });
+const mobileQuery = window.matchMedia('(max-width: 768px)');
+const isMobile = () => mobileQuery.matches;
+
+const items = [
+  { li: li1, title: companyTitel,  img: companyImage,  num: companyNumber,  svg: companySvg  },
+  { li: li2, title: companyTitel2, img: companyImage2, num: companyNumber2, svg: companySvg2 },
+  { li: li3, title: companyTitel3, img: companyImage3, num: companyNumber3, svg: companySvg3 },
+];
+
+const textBox = document.querySelector('.company-purpose-text');
+const pictureBox = document.querySelector('.company-purpose-picture');
+
+// function setActive(index) {
+//   items.forEach((it, i) => {
+//     const on = i === index;
+//     it.title.classList.toggle('fade-in', on);
+//     it.img.classList.toggle('fade-in', on);
+//     it.num.classList.toggle('fade-in', on);
+//     it.svg.classList.toggle('rotate-in', on);
+//   });
+// }
+
+function setActive(index) {
+  items.forEach((it, i) => {
+    const on = i === index;
+    [
+      [it.title, 'fade-in'],
+      [it.img,   'fade-in'],
+      [it.num,   'fade-in'],
+      [it.svg,   'rotate-in'],
+    ].forEach(([el, cls]) => el.classList.toggle(cls, on));
+  });
+}
+
+function updateDesktop(progress) {
+  items.forEach(it => (it.li.style.opacity = '0.3'));
+  div3.style.transform = '';
 
   if (progress > 0.2 && progress < 0.4) {
     li1.style.opacity = '1';
     companyWrapper.style.transform = `translateY(${translateY}rem)`;
-
-    companyTitel.classList.add("fade-in");
-    companyImage.classList.add("fade-in");
-    companyNumber.classList.add("fade-in");
-    companySvg.classList.add("rotate-in");
-
-    companyTitel2.classList.remove("fade-in");
-    companyImage2.classList.remove("fade-in");
-    companyNumber2.classList.remove("fade-in");
-    companySvg2.classList.remove("rotate-in");
-
-    companyTitel3.classList.remove("fade-in");
-    companyImage3.classList.remove("fade-in");
-    companyNumber3.classList.remove("fade-in");
-    companySvg3.classList.remove("rotate-in");
-
+    setActive(0);
   } else if (progress > 0.4 && progress < 0.6) {
     li2.style.opacity = '1';
     companyWrapper.style.transform = `translateY(${translateY2}rem)`;
-    // div1.style.transform = `translateY(${translateYPic}vh)`;
-    // div2.style.transform = `translateY(${translateYPic}vh)`;
-
-    companyTitel.classList.remove("fade-in");
-    companyImage.classList.remove("fade-in");
-    companyNumber.classList.remove("fade-in");
-    companySvg.classList.remove("rotate-in");
-
-    companyTitel2.classList.add("fade-in");
-    companyImage2.classList.add("fade-in");
-    companyNumber2.classList.add("fade-in");
-    companySvg2.classList.add("rotate-in");
-
-    companyTitel3.classList.remove("fade-in");
-    companyImage3.classList.remove("fade-in");
-    companyNumber3.classList.remove("fade-in");
-    companySvg3.classList.remove("rotate-in");
-
-
+    setActive(1);
   } else if (progress >= 0.6) {
     li3.style.opacity = '1';
     companyWrapper.style.transform = `translateY(${translateY3}rem)`;
     div3.style.transform = `translateY(${translateYPic * 2}vh)`;
-
-    companyTitel.classList.remove("fade-in");
-    companyImage.classList.remove("fade-in");
-    companyNumber.classList.remove("fade-in");
-    companySvg.classList.remove("rotate-in");
-
-    companyTitel2.classList.remove("fade-in");
-    companyImage2.classList.remove("fade-in");
-    companyNumber2.classList.remove("fade-in");
-    companySvg2.classList.remove("rotate-in");
-
-    companyTitel3.classList.add("fade-in");
-    companyImage3.classList.add("fade-in");
-    companyNumber3.classList.add("fade-in");
-    companySvg3.classList.add("rotate-in");
-
-
+    setActive(2);
   }
-});
+}
 
+// function updateMobile(progress) {
+//   // progress 0.2 → 0.6 maps to card 0 → card 2, continuously
+//   const t = Math.min(Math.max((progress - 0.2) / 0.4, 0), 1) * 2;
+//   const width = textBox.clientWidth;
+
+//   // RTL layout: cards go off to the left, so move the track to the right
+//   companyWrapper.style.transform = `translateX(${t * width}px)`;
+
+//   // images: same stacking logic as desktop, scaled to the 50vh picture box
+//   const picH = pictureBox.clientHeight;
+//   div3.style.transform = progress >= 0.6 ? `translateY(${-2 * picH}px)` : '';
+
+//   setActive(Math.round(t));
+// }
+
+// function updateMobile(progress) {
+//   // one card per scroll step, always snapped to the center
+//   const index = progress < 0.4 ? 0 : progress < 0.6 ? 1 : 2;
+//   const width = textBox.clientWidth;
+
+//   // RTL layout: move the track to the right to bring the next card to the center
+//   companyWrapper.style.transform = `translateX(${index * width}px)`;
+
+//   const picH = pictureBox.clientHeight;
+//   div3.style.transform = index === 2 ? `translateY(${-2 * picH}px)` : '';
+
+//   setActive(index);
+// }
+
+
+let lastMobileIndex = -2;
+
+function updateMobile(progress) {
+  // -1 = section not pinned yet, nothing animated
+  const index =
+    progress < 0.2 ? -1 :
+    progress < 0.4 ? 0  :
+    progress < 0.6 ? 1  : 2;
+
+  // only do work when the active card actually changes
+  if (index === lastMobileIndex) return;
+  lastMobileIndex = index;
+
+  const slide = Math.max(index, 0);
+  const width = textBox.clientWidth;
+  companyWrapper.style.transform = `translateX(${slide * width}px)`;
+
+  const picH = pictureBox.clientHeight;
+  div3.style.transform = index === 2 ? `translateY(${-2 * picH}px)` : '';
+
+  setActive(index);
+}
+
+function onScroll() {
+  progress = getSectionScrollProgress(section);
+  isMobile() ? updateMobile(progress) : updateDesktop(progress);
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// clean up inline styles when crossing the breakpoint
+// mobileQuery.addEventListener('change', () => {
+//   companyWrapper.style.transform = '';
+//   div3.style.transform = '';
+//   items.forEach(it => (it.li.style.opacity = ''));
+//   onScroll();
+// });
+mobileQuery.addEventListener('change', () => {
+  lastMobileIndex = -2;
+  companyWrapper.style.transform = '';
+  div3.style.transform = '';
+  items.forEach(it => (it.li.style.opacity = ''));
+  setActive(-1);
+  onScroll();
+});
+onScroll();
 
 const svg = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">
@@ -219,7 +348,7 @@ gsap.fromTo(
 gsap.fromTo(
   ".div-1-inner",
   {
-    clipPath: "inset(100% 0% 0%)"
+    clipPath: "inset(100% 100% 100%)"
   },
   {
     clipPath: "inset(0% 0% 0%)",
@@ -232,3 +361,4 @@ gsap.fromTo(
     }
   }
 );
+

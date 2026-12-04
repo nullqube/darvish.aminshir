@@ -3,7 +3,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Vazirmatn', sans-serif;
+   font-family: "MixedFont";
 }
  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap');
 
@@ -36,13 +36,13 @@
 }
 
 .aboutus-info-wrapper h1 {
-    font-size: clamp(2.5rem, 5vw, 6rem);
+    font-size: clamp(2.5rem, 5vw, 5rem);
     line-height: 1.3;
     margin-bottom: 1.5rem;
 }
 
 .aboutus-info-wrapper h3 {
-    font-size: clamp(1rem, 1.4vw, 1.5rem);
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
     line-height: 1.9;
     font-weight: 400;
 }
@@ -100,11 +100,8 @@
         right: auto;
         padding: 1.5rem;
         
-        background: linear-gradient(
-            to top,
-            rgba(0, 0, 0, 0.75),
-            rgba(0, 0, 0, 0)
-        );
+        backdrop-filter: blur(5px);
+  background-color: #ffffff0a;
     }
 
     .aboutus-info-wrapper h1 {
@@ -385,13 +382,34 @@
         }
 
 
+
+/* .div-1-inner {
+width: 75%;
+  height: 90%;
+  background-image: url("/public/images/Darvish Paya Exhibition Booth.png");
+  background-size: cover;
+  position: absolute;
+  z-index: 2;
+  clip-path: inset(100% 0% 0%);
+}
+
+.div-1-inner-2 {
+width: 75%;
+height: 90%;
+background-image: url("../public/images/Monochrome\ Darvish\ Paya\ Exhibition\ Booth.png");
+background-size: cover;
+position: absolute;
+
+} */
+
+
  /* --------- aboutus companyperpus ---------- */
 
  
 .company-purpose-container {
   width: 100%;
   height: 400vh;
-  background-color:#846a32b2;
+ background-color: #eed397b2;
   display: flex;
    will-change: transform;
 }
@@ -402,7 +420,7 @@
   height: 400vh;
   /* background-color: #e74c3c; */
   /* background-color: #f2eee5; */
-  background-color: #D84903;
+  background-color:#eed397b2;
   display: flex;
    will-change: transform;
    margin-bottom: 40%;
@@ -442,13 +460,13 @@
 
 }
 
-@media screen and (max-width: 1095px) {
+/* @media screen and (max-width: 1095px) {
  .company-purpose-picture{
   width: 0;
   display: none;
  }
 
-}
+} */
 
 .company-purpose-ul {
   transform: translateY(50vh);
@@ -528,7 +546,7 @@
 .company-purpose-li-titel {
   /* font-size: 2.1875rem; */
   font-size: 2rem;
-  font-family: "pelak";
+ font-family: "MixedFont";
    /* font-family: "VazirBold"; */
 }
 
@@ -538,7 +556,7 @@
 .company-purpose-li-titel {
   /* font-size: 2.1875rem; */
   font-size: 2rem;
-  font-family: "pelak";
+  font-family: "MixedFont";
    /* font-family: "VazirBold"; */
 }
 
@@ -558,6 +576,7 @@
   align-items: center;
   width: 94px;
   margin-bottom: 6%;
+  margin-top: 3%;
 }
 
 
@@ -601,8 +620,9 @@ width: 100%;
   height: 100vh;
   display: flex;
   justify-content: center;
-  padding: 5% 13%;
+  /* padding: 5% 13%; */
   position: relative;
+  align-items: center;
 }
 
 .div-1-inner {
@@ -616,10 +636,140 @@ width: 75%;
 }
 
 .div-1-inner-2 {
-    width: 75%;
+width: 75%;
 height: 90%;
 background-image: url("../public/images/Monochrome\ Darvish\ Paya\ Exhibition\ Booth.png");
 background-size: cover;
 position: absolute;
 
+}
+
+.company-perpose-wrapper {
+width: 100%;
+  display: flex;
+  /* flex-direction: column; */
+  position: sticky;
+  height: 100vh;
+  top: 0;
+  padding-top: 2%;
+  padding-bottom: 2%;
+}
+
+
+
+@media screen and (max-width: 768px) {
+  .company-purpose-container {
+    width: 100%;
+    height: 400vh;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .company-perpose-wrapper {
+width: 100%;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  height: 100vh;
+  top: 0;
+}
+
+  /* text on top */
+  .company-purpose-text {
+    order: 1;
+    width: 100%;
+    height: 33vh;
+    position: static;
+    top: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    margin-top: 6%;
+  }
+
+  /* picture at the bottom */
+  .company-purpose-picture {
+    order: 2;
+    width: 100%;
+    height: 67vh;
+    position: static;
+    top: 32vh;
+    overflow: hidden;
+  }
+
+  /* inline style says 100vh, so override it */
+  .company-purpose-picture > div,
+  .div-1 {
+    height: 67vh !important;
+  }
+
+  /* horizontal track */
+  .company-purpose-text-wrapper {
+    width: 100%;
+    transform: none;
+  }
+
+  .company-purpose-ul {
+    display: flex;
+    flex-direction: row;      /* rtl: first card starts on the right */
+    width: 100%;
+    transform: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .company-purpose-li {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0 !important;
+    padding: 0 1.5rem;
+    opacity: 1 !important;    /* off-screen cards are hidden anyway */
+  }
+
+  .company-purpose-li-des { width: 100%; }
+  .company-purpose-li-titel { font-size: 1.4rem;font-family: "MixedFont"; }
+  .company-purpose-li-describe { width: 100%; font-size: 0.8rem; }
+  .divide-line { width: 100%; margin-top: 6%; }
+
+  /* vertical dashed line makes no sense in horizontal mode */
+  .line { display: none !important; }
+
+
+
+
+
+ /* ----- new code ----- */
+
+
+  .company-purpose-text-wrapper {
+    width: 100%;
+    transform: none;
+    transition: transform 0.5s ease;   /* smooth snap between cards */
+  }
+
+  .company-purpose-li {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    flex-direction: column;               
+    gap: 0.5rem;
+    margin: 0 !important;
+    padding: 0 1.5rem;
+    opacity: 1 !important;
+  }
+
+  .company-purpose-li-des {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+  }
+
+  /* .company-purpose-li-logo-wrapper { margin: 0 auto 4%; } */
+  .company-purpose-li-describe { width: 100%; margin-top: 3%; }
+  .divide-line { width: 60%; margin: 6% auto 0; }
 }
