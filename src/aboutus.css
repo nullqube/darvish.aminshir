@@ -18,12 +18,17 @@
     background-repeat: no-repeat;
 
     display: flex;
-    justify-content: flex-end;
-    align-items: flex-start;
+    /* justify-content: flex-end;
+    align-items: flex-start; */
 
     text-align: right;
     position: relative;
 }
+
+html[lang="en"] .aboutus-hero {
+     background-image: url("/public/images/Precision\ Valve\ Inspection.jpg");
+}
+
 
 .aboutus-info-wrapper {
     position: relative;
@@ -33,6 +38,7 @@
 
     margin-top: 15vh;
     margin-right: 6%;
+    margin-left: 6%;
 }
 
 .aboutus-info-wrapper h1 {
@@ -41,10 +47,18 @@
     margin-bottom: 1.5rem;
 }
 
+html[lang="en"] .aboutus-info-wrapper h1 {
+    text-align: left;
+}
+
 .aboutus-info-wrapper h3 {
     font-size: clamp(1rem, 1.4vw, 1.2rem);
     line-height: 1.9;
     font-weight: 400;
+}
+
+html[lang="en"] .aboutus-info-wrapper h3 {
+    text-align: left;
 }
 
 .aboutus-info-wrapper h4 {
@@ -60,7 +74,7 @@
 .aboutus-text-container {
     display: flex;
   align-items: center;
-  flex-direction: row-reverse;
+  /* flex-direction: row-reverse; */
   gap: 17px;
   padding-right: 10px;
 }
@@ -403,6 +417,8 @@ position: absolute;
 } */
 
 
+
+ 
  /* --------- aboutus companyperpus ---------- */
 
  
@@ -476,6 +492,10 @@ position: absolute;
   overflow-x: hidden;
 }
 
+html[lang="en"] .company-purpose-ul {
+    direction: ltr;
+}
+
 .company-purpose-li {
   padding-block: 1.5rem;
   opacity: .3;
@@ -508,6 +528,7 @@ position: absolute;
   font-size: 1.5rem;
   /* width: .9375rem; */
   width: 1rem;
+  left: 7rem;
 }
 
 @media screen and (max-width: 475px) {
@@ -622,7 +643,7 @@ width: 100%;
   justify-content: center;
   /* padding: 5% 13%; */
   position: relative;
-  align-items: center;
+  /* align-items: center; */
 }
 
 .div-1-inner {
@@ -638,7 +659,7 @@ width: 75%;
 .div-1-inner-2 {
 width: 75%;
 height: 90%;
-background-image: url("../public/images/Monochrome\ Darvish\ Paya\ Exhibition\ Booth.png");
+background-image: url("/public/images/Monochrome\ Darvish\ Paya\ Exhibition\ Booth.png");
 background-size: cover;
 position: absolute;
 
@@ -653,6 +674,7 @@ width: 100%;
   top: 0;
   padding-top: 2%;
   padding-bottom: 2%;
+  flex-direction: row-reverse;
 }
 
 
@@ -664,6 +686,7 @@ width: 100%;
     margin-bottom: 0;
     display: flex;
     flex-direction: column;
+    margin-bottom: 4px;
   }
 
   .company-perpose-wrapper {

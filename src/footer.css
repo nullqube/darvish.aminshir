@@ -75,6 +75,11 @@ body {
   background-size: contain;
 }
 
+html[lang="en"] .footer-main {
+    direction: ltr;
+     background-image: url("public/images/Analysis output 1.png");
+}
+
 @media (max-width: 1121px) {
    .footer-main {
     background-image: none;
@@ -106,7 +111,7 @@ body {
     width: 52px;
     height: 4px;
     background: var(--red);
-    top: -11px;
+    /* top: -11px; */
     right: 0;
 }
 

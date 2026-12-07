@@ -301,6 +301,8 @@ function initRenderers() {
     labelRenderer.domElement.style.left =
         "0px";
 
+    labelRenderer.domElement.style.direction = "ltr";
+
 
     labelRenderer.domElement.style.pointerEvents =
         "none";
@@ -1474,26 +1476,63 @@ function updateDesktop(progress) {
 
 let lastMobileIndex = -2;
 
+// function updateMobile(progress) {
+//   // -1 = section not pinned yet, nothing animated
+//   const index =
+//     progress < 0.2 ? -1 :
+//     progress < 0.4 ? 0  :
+//     progress < 0.6 ? 1  : 2;
+
+//   // only do work when the active card actually changes
+//   if (index === lastMobileIndex) return;
+//   lastMobileIndex = index;
+
+//   const slide = Math.max(index, 0);
+//   const width = textBox.clientWidth;
+//   companyWrapper.style.transform = `translateX(${slide * width}px)`;
+
+//   const picH = pictureBox.clientHeight;
+//   div3.style.transform = index === 2 ? `translateY(${-2 * picH}px)` : '';
+
+//   setActive(index);
+// }
+
+
+const currentLanguage3 = document.documentElement.lang || "fa";
+
+const isRTL = ["fa", "ar"].includes(currentLanguage3);
+
+
 function updateMobile(progress) {
-  // -1 = section not pinned yet, nothing animated
+
   const index =
     progress < 0.2 ? -1 :
     progress < 0.4 ? 0  :
     progress < 0.6 ? 1  : 2;
 
-  // only do work when the active card actually changes
+  // Only update when the active card changes
   if (index === lastMobileIndex) return;
+
   lastMobileIndex = index;
 
   const slide = Math.max(index, 0);
   const width = textBox.clientWidth;
-  companyWrapper.style.transform = `translateX(${slide * width}px)`;
+
+  // RTL: move right
+  // LTR: move left
+  const direction = isRTL ? 1 : -1;
+
+  companyWrapper.style.transform =
+    `translateX(${direction * slide * width}px)`;
 
   const picH = pictureBox.clientHeight;
-  div3.style.transform = index === 2 ? `translateY(${-2 * picH}px)` : '';
+
+  div3.style.transform =
+    index === 2 ? `translateY(${-2 * picH}px)` : "";
 
   setActive(index);
 }
+
 
 function onScroll() {
   progress = getSectionScrollProgress(section);
@@ -1582,20 +1621,81 @@ faqs.forEach((faq) => {
   });
 });
 
+// Get the language from the generated HTML
+const currentLanguage = document.documentElement.lang || "fa";
+
+// Anatomy translations
+const anatomyTranslations = {
+  fa: {
+    body: "بدنه",
+    handle: "دسته",
+    screw: "مهره واشر دار",
+    stem: "ساقه",
+    teflon: "تفلون",
+    ball: "توپی",
+    valveHead: "کلاهک",
+    washer: "واشر",
+    oring: "اورینگ"
+  },
+
+  en: {
+    body: "Body",
+    handle: "Handle",
+    screw: "Washer Nut",
+    stem: "Stem",
+    teflon: "PTFE Washer",
+    ball: "Ball",
+    valveHead: "Valve Cap",
+    washer: "Washer",
+    oring: "O-Ring"
+  },
+
+  ar: {
+    body: "الجسم",
+    handle: "المقبض",
+    screw: "صامولة مع وردة",
+    stem: "الساق",
+    teflon: "حلقة تيفلون",
+    ball: "الكرة",
+    valveHead: "غطاء الصمام",
+    washer: "وردة",
+    oring: "حلقة مطاطية"
+  }
+};
+
+const anatomyName =
+  anatomyTranslations[currentLanguage] || anatomyTranslations.fa;
+
 
 function createAnatomyLabels() {
-  createAnatomyLabel(body, "بدنه", "anatomy-exit");
-  createAnatomyLabel(handle, "دسته", "anatomy-exit");
-  createAnatomyLabel(screw, "مهره واشر دار", "anatomy-exit");
-  createAnatomyLabel(screwNail, "ساقه", "anatomy-exit");
-  createAnatomyLabel(washer1, "تفلون", "anatomy-exit");
-  createAnatomyLabel(washer2, "تفلون", "anatomy-exit");
-  createAnatomyLabel(ball, "توپی", "anatomy-exit");
-  createAnatomyLabel(valveHead, "کلاهک", "anatomy-exit");
-  // createAnatomyLabel(washer3, "واشر", "anatomy-exit");
-  createAnatomyLabel(washer4, "واشر", "anatomy-exit");
-  createAnatomyLabel(oring, "اورینگ", "anatomy-exit");
+
+  createAnatomyLabel(body, anatomyName.body, "anatomy-exit");
+  createAnatomyLabel(handle, anatomyName.handle, "anatomy-exit");
+  createAnatomyLabel(screw, anatomyName.screw, "anatomy-exit");
+  createAnatomyLabel(screwNail, anatomyName.stem, "anatomy-exit");
+  createAnatomyLabel(washer1, anatomyName.teflon, "anatomy-exit");
+  createAnatomyLabel(washer2, anatomyName.teflon, "anatomy-exit");
+  createAnatomyLabel(ball, anatomyName.ball, "anatomy-exit");
+  createAnatomyLabel(valveHead, anatomyName.valveHead, "anatomy-exit");
+
+  createAnatomyLabel(washer4, anatomyName.washer, "anatomy-exit");
+  createAnatomyLabel(oring, anatomyName.oring, "anatomy-exit");
 }
+
+
+// function createAnatomyLabels() {
+//   createAnatomyLabel(body, "بدنه", "anatomy-exit");
+//   createAnatomyLabel(handle, "دسته", "anatomy-exit");
+//   createAnatomyLabel(screw, "مهره واشر دار", "anatomy-exit");
+//   createAnatomyLabel(screwNail, "ساقه", "anatomy-exit");
+//   createAnatomyLabel(washer1, "تفلون", "anatomy-exit");
+//   createAnatomyLabel(washer2, "تفلون", "anatomy-exit");
+//   createAnatomyLabel(ball, "توپی", "anatomy-exit");
+//   createAnatomyLabel(valveHead, "کلاهک", "anatomy-exit");
+//   // createAnatomyLabel(washer3, "واشر", "anatomy-exit");
+//   createAnatomyLabel(washer4, "واشر", "anatomy-exit");
+//   createAnatomyLabel(oring, "اورینگ", "anatomy-exit");
+// }
 
 const anatomyLabelsBySection = new Map();
 
@@ -1603,6 +1703,7 @@ const anatomyLabelsBySection = new Map();
 
 function createAnatomyLabel(object, title, section) {
   const div = document.createElement("div");
+
   div.className = "anatomy-label";
   div.innerHTML = `
     <div class="label-content">
@@ -2718,139 +2819,235 @@ function Page2ObjectPosition() {
 
 
 
+
+const currentLanguage2 = document.documentElement.lang || "fa";
+
+// -----------------------------------------
+// TRANSLATIONS
+// -----------------------------------------
+
+const productTranslations = {
+  fa: {
+    ballValve: "شیر توپی",
+    gasValve: "شیر گازی",
+    brassValve: "شیر برنجی",
+
+    gas: "گاز",
+    water: "آب",
+    plated: "با آبکاری",
+    unplated: "بدون آبکاری",
+
+    details: "مشاهده اطلاعات"
+  },
+
+  en: {
+    ballValve: "Ball Valve",
+    gasValve: "Gas Valve",
+    brassValve: "Brass Valve",
+
+    gas: "Gas",
+    water: "Water",
+    plated: "Plated",
+    unplated: "Unplated",
+
+    details: "View Details"
+  },
+
+  ar: {
+    ballValve: "صمام كروي",
+    gasValve: "صمام غاز",
+    brassValve: "صمام نحاسي",
+
+    gas: "غاز",
+    water: "ماء",
+    plated: "مطلي",
+    unplated: "غير مطلي",
+
+    details: "عرض التفاصيل"
+  }
+};
+
+const productText =
+  productTranslations[currentLanguage2] || productTranslations.fa;
+
+
+// -----------------------------------------
+// PRODUCT DATA
+// -----------------------------------------
+
 const products = [
   {
     id: 1,
-    title: "شیر توپی",
-    size:  '1½"',
+    title: "ballValve",
+    size: '1½"',
     image: "/images/1-1.2-inch.jpg",
-    features: ["گاز", "بدون آبکاری"],
-    link: "/product.html?id=1"
+    features: ["gas", "unplated"]
   },
   {
     id: 2,
-    title: "شیر توپی",
+    title: "ballValve",
     size: '1¼"',
     image: "/images/1-1.4-inch.jpg",
-    features: ["گاز", "بدون آبکاری"],
-    link: "/product.html?id=2"
+    features: ["gas", "unplated"]
   },
   {
     id: 3,
-    title: "شیر گازی",
+    title: "gasValve",
     size: '1"',
     image: "/images/1-inch.jpg",
-    features: ["گاز", "بدون آبکاری"],
-    link: "/product.html?id=3"
+    features: ["gas", "unplated"]
   },
   {
     id: 4,
-    title: "شیر برنجی",
+    title: "brassValve",
     size: '½"',
     image: "/images/1.2-inch-f.jpg",
-    features: ["آب", "بدون آبکاری"],
-    link: "/product.html?id=4"
+    features: ["water", "unplated"]
   },
   {
     id: 5,
-    title: "شیر توپی",
-    size:  '½"',
+    title: "ballValve",
+    size: '½"',
     image: "/images/1.2-inch.jpg",
-    features: ["گاز", "بدون آبکاری"],
-    link: "/product.html?id=1"
+    features: ["gas", "unplated"]
   },
   {
     id: 6,
-    title: "شیر توپی",
+    title: "ballValve",
     size: '2½"',
     image: "/images/2-1.2-inch-abkari.jpg",
-    
-    features: ["گاز", "با آبکاری"],
-    link: "/product.html?id=2"
+    features: ["gas", "plated"]
   },
   {
     id: 7,
-    title: "شیر گازی",
+    title: "gasValve",
     size: '2½"',
     image: "/images/2-1.2-inch.jpg",
-    features: ["گاز", "بدون آبکاری"],
-    link: "/product.html?id=3"
+    features: ["gas", "unplated"]
   },
   {
     id: 8,
-    title: "شیر برنجی",
+    title: "brassValve",
     size: '2"',
     image: "/images/2-inch.jpg",
-    features: ["آب", "بدون آبکاری"],
-    link: "/product.html?id=4"
+    features: ["water", "unplated"]
   }
-
-  
 ];
 
-const logoGrid = document.querySelector(".logo-grid");
 
+// -----------------------------------------
+// LANGUAGE-AWARE PRODUCT LINKS
+// -----------------------------------------
+
+function getProductLink(productId) {
+  return `/${currentLanguage}/product.html?id=${productId}`;
+}
+
+
+// -----------------------------------------
+// CREATE PRODUCT CARD
+// -----------------------------------------
 
 function createProductCard(product) {
+
+  const title = productText[product.title];
+
+  const feature1 = productText[product.features[0]];
+  const feature2 = productText[product.features[1]];
+
   return `
     <article class="logo-card">
+
       <div class="logo-card-inner-container">
 
         <div class="product-image-card-wrapper">
-          <img src="${product.image}" alt="${product.title}">
+          <img
+            src="${product.image}"
+            alt="${title}"
+            loading="lazy"
+          >
         </div>
 
         <div class="product-info-wrapper">
+
           <div>
+
             <div class="product-info">
+
               <span class="accent-line"></span>
 
               <div class="product-text">
-                <h2>${product.title}</h2>
+                <h2>${title}</h2>
                 <p>${product.size}</p>
               </div>
+
             </div>
 
             <div class="product-features">
 
               <div class="feature-badge">
+
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 2C10 7 5 10 7 16c-2-1-3-3-3-5-4 6 0 12 7 12s11-6 7-12c0 3-2 4-3 5 2-6-1-10-3-14z"/>
                 </svg>
-                <span>${product.features[0]}</span>
+
+                <span>${feature1}</span>
+
               </div>
 
               <span class="feature-divider"></span>
 
               <div class="feature-badge">
-                <svg viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
                   <path d="M12 2 2 7l10 5 10-5-10-5Z"/>
                   <path d="m2 12 10 5 10-5"/>
                   <path d="m2 17 10 5 10-5"/>
                 </svg>
-                <span>${product.features[1]}</span>
+
+                <span>${feature2}</span>
+
               </div>
 
             </div>
+
           </div>
 
-          <a href="${product.link}" class="product-show-more-btn">
-            مشاهده اطلاعات
+          <a
+            href="${getProductLink(product.id)}"
+            class="product-show-more-btn"
+          >
+            ${productText.details}
           </a>
 
         </div>
+
       </div>
+
     </article>
   `;
 }
 
 
+// -----------------------------------------
+// RENDER PRODUCTS
+// -----------------------------------------
+
 function renderProducts() {
+
+  const logoGrid = document.querySelector(".logo-grid");
+
+  if (!logoGrid) return;
+
   logoGrid.innerHTML = products
     .map(product => createProductCard(product))
     .join("");
+
 }
 
 renderProducts();
-

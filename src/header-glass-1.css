@@ -148,6 +148,10 @@ This set of fonts are used in this project under the license: (.....)
   direction: rtl;
 }
 
+html[lang="en"] .hero-header {
+  direction: ltr;
+}
+
 /* LOGO */
 
 /* .header-logo {

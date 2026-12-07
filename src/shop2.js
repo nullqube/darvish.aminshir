@@ -1,3 +1,41 @@
+const currentLanguage2 = document.documentElement.lang || "fa";
+
+// -----------------------------------------
+// TRANSLATIONS
+// -----------------------------------------
+
+const productTranslations = {
+  fa: {
+    "شیر توپی": "شیر توپی",
+    "گاز": "گاز",
+    "اب": "اب",
+    "با آبکاری": "با آبکاری",
+    "بدون آبکاری": "بدون آبکاری",
+    details: "مشاهده اطلاعات"
+  },
+
+  en: {
+    "شیر توپی": "Ball Valve",
+    "گاز": "Gas",
+    "اب": "Water",
+    "با آبکاری": "Plated",
+    "بدون آبکاری": "Unplated",
+    details: "View Details"
+  },
+
+  ar: {
+    "شیر توپی": "صمام كروي",
+    "گاز": "غاز",
+    "اب": "ماء",
+    "با آبکاری": "مطلي",
+    "بدون آبکاری": "غير مطلي",
+    details: "عرض التفاصيل"
+  }
+};
+
+const productText =
+  productTranslations[currentLanguage2] || productTranslations.fa;
+
 
 
 const products = [
@@ -938,170 +976,233 @@ let selectedSize = "3/8inch";
 let selectedType = "گاز";
 
 
-// function renderProducts(){
 
+
+
+// function renderProducts() {
 //     productContainer.innerHTML = "";
 
+//     // Sort products: matching type and size first
+//     const sortedProducts = [...products].sort((a, b) => {
 
-//     const filteredProducts = products.filter(product => {
+//         const aMatchesType = a.type === selectedType;
+//         const bMatchesType = b.type === selectedType;
 
-//         return (
-//             product.size === selectedSize &&
-//             product.type === selectedType
-//         );
+//         const aMatchesSize = a.size === selectedSize;
+//         const bMatchesSize = b.size === selectedSize;
 
+//         const aScore =
+//             (aMatchesType ? 2 : 0) +
+//             (aMatchesSize ? 1 : 0);
+
+//         const bScore =
+//             (bMatchesType ? 2 : 0) +
+//             (bMatchesSize ? 1 : 0);
+
+//         return bScore - aScore;
 //     });
 
-    
+//     sortedProducts.forEach(product => {
 
+//         const matchesType = product.type === selectedType;
+//         const matchesSize = product.size === selectedSize;
 
-//    products.forEach(product => {
+//         const isMatch = matchesType && matchesSize;
 
-//     productContainer.innerHTML += `
-//       <div class="logo-card" data-id="${product.id}">
+//         productContainer.innerHTML += `
+        
+        
+//     <article class="logo-card" ${isMatch ? 'is-match' : 'is-dimmed'}  data-id="${product.id}">
+//       <div class="logo-card-inner-container">
 
-//         <img class="logo-card-image"
-//              src="${product.image}"
-//              alt="${product.name}">
+//         <div class="product-image-card-wrapper">
+//           <img src="${product.image}" alt="${product.title}">
+//         </div>
 
-//         <p class="logo-card-name">${product.name}</p>
+//         <div class="product-info-wrapper">
+//           <div>
+//             <div class="product-info">
+//               <span class="accent-line"></span>
 
+//               <div class="product-text">
+//                 <h2>${product.title}</h2>
+//                 <p>${product.showedSize}</p>
+//               </div>
+//             </div>
+
+//             <div class="product-features">
+
+//               <div class="feature-badge">
+//                 <svg viewBox="0 0 24 24" fill="currentColor">
+//                   <path d="M12 2C10 7 5 10 7 16c-2-1-3-3-3-5-4 6 0 12 7 12s11-6 7-12c0 3-2 4-3 5 2-6-1-10-3-14z"/>
+//                 </svg>
+//                 <span>${product.features[0]}</span>
+//               </div>
+
+//               <span class="feature-divider"></span>
+
+//               <div class="feature-badge">
+//                 <svg viewBox="0 0 24 24" fill="none"
+//                      stroke="currentColor" stroke-width="2">
+//                   <path d="M12 2 2 7l10 5 10-5-10-5Z"/>
+//                   <path d="m2 12 10 5 10-5"/>
+//                   <path d="m2 17 10 5 10-5"/>
+//                 </svg>
+//                 <span>${product.features[1]}</span>
+//               </div>
+
+//             </div>
+//           </div>
+
+//           <a  class="product-show-more-btn">
+//             مشاهده اطلاعات
+//           </a>
+
+//         </div>
 //       </div>
-//     `;
+//     </article>
+//         `;
+//     });
 
-// });
+//     // Card click events
+//     document.querySelectorAll(".logo-card").forEach(card => {
 
-//      // add click to cards
-// //     document.querySelectorAll(".product-card")
-// //     .forEach(card=>{
-
-// //         card.addEventListener("click",()=>{
-
-// //             const id = card.dataset.id;
-
-// //             window.location.href = `/product?id=${id}`;
-
-// //         });
-
-// //     });
-
-// // }
-
-//     document.querySelectorAll(".logo-card")
-//     .forEach(card=>{
-
-//         card.addEventListener("click",()=>{
+//         card.addEventListener("click", () => {
 
 //             const id = card.dataset.id;
 
-//            window.location.href = `product.html?id=${id}`;
+//             window.location.href = `product.html?id=${id}`;
 
 //         });
 
 //     });
-
 // }
 
 
 function renderProducts() {
-    productContainer.innerHTML = "";
 
-    // Sort products: matching type and size first
-    const sortedProducts = [...products].sort((a, b) => {
+  productContainer.innerHTML = "";
 
-        const aMatchesType = a.type === selectedType;
-        const bMatchesType = b.type === selectedType;
+  const sortedProducts = [...products].sort((a, b) => {
 
-        const aMatchesSize = a.size === selectedSize;
-        const bMatchesSize = b.size === selectedSize;
+    const aScore =
+      (a.type === selectedType ? 2 : 0) +
+      (a.size === selectedSize ? 1 : 0);
 
-        const aScore =
-            (aMatchesType ? 2 : 0) +
-            (aMatchesSize ? 1 : 0);
+    const bScore =
+      (b.type === selectedType ? 2 : 0) +
+      (b.size === selectedSize ? 1 : 0);
 
-        const bScore =
-            (bMatchesType ? 2 : 0) +
-            (bMatchesSize ? 1 : 0);
+    return bScore - aScore;
 
-        return bScore - aScore;
-    });
+  });
 
-    sortedProducts.forEach(product => {
+  sortedProducts.forEach(product => {
 
-        const matchesType = product.type === selectedType;
-        const matchesSize = product.size === selectedSize;
+    const matchesType = product.type === selectedType;
+    const matchesSize = product.size === selectedSize;
 
-        const isMatch = matchesType && matchesSize;
+    const isMatch = matchesType && matchesSize;
 
-        productContainer.innerHTML += `
-        
-        
-    <article class="logo-card" ${isMatch ? 'is-match' : 'is-dimmed'}  data-id="${product.id}">
-      <div class="logo-card-inner-container">
+    // TRANSLATIONS
+    const title =
+      productText[product.title] || product.title;
 
-        <div class="product-image-card-wrapper">
-          <img src="${product.image}" alt="${product.title}">
-        </div>
+    const feature1 =
+      productText[product.features[0]] || product.features[0];
 
-        <div class="product-info-wrapper">
-          <div>
-            <div class="product-info">
-              <span class="accent-line"></span>
+    const feature2 =
+      productText[product.features[1]] || product.features[1];
 
-              <div class="product-text">
-                <h2>${product.title}</h2>
-                <p>${product.showedSize}</p>
-              </div>
-            </div>
+    productContainer.innerHTML += `
 
-            <div class="product-features">
+      <article
+        class="logo-card ${isMatch ? 'is-match' : 'is-dimmed'}"
+        data-id="${product.id}"
+      >
 
-              <div class="feature-badge">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2C10 7 5 10 7 16c-2-1-3-3-3-5-4 6 0 12 7 12s11-6 7-12c0 3-2 4-3 5 2-6-1-10-3-14z"/>
-                </svg>
-                <span>${product.features[0]}</span>
-              </div>
+        <div class="logo-card-inner-container">
 
-              <span class="feature-divider"></span>
+          <div class="product-image-card-wrapper">
 
-              <div class="feature-badge">
-                <svg viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2">
-                  <path d="M12 2 2 7l10 5 10-5-10-5Z"/>
-                  <path d="m2 12 10 5 10-5"/>
-                  <path d="m2 17 10 5 10-5"/>
-                </svg>
-                <span>${product.features[1]}</span>
-              </div>
+            <img
+              src="${product.image}"
+              alt="${title}"
+              loading="lazy"
+            >
 
-            </div>
           </div>
 
-          <a  class="product-show-more-btn">
-            مشاهده اطلاعات
-          </a>
+          <div class="product-info-wrapper">
+
+            <div>
+
+              <div class="product-info">
+
+                <span class="accent-line"></span>
+
+                <div class="product-text">
+
+                  <h2>${title}</h2>
+
+                  <p>${product.showedSize}</p>
+
+                </div>
+
+              </div>
+
+              <div class="product-features">
+
+                <div class="feature-badge">
+
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C10 7 5 10 7 16c-2-1-3-3-3-5-4 6 0 12 7 12s11-6 7-12c0 3-2 4-3 5-2-6-1-10-3-14z"/>
+                  </svg>
+
+                  <span>${feature1}</span>
+
+                </div>
+
+                <span class="feature-divider"></span>
+
+                <div class="feature-badge">
+
+                  <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor"
+                    stroke-width="2">
+
+                    <path d="M12 2 2 7l10 5 10-5-10-5Z"/>
+                    <path d="m2 12 10 5 10-5"/>
+                    <path d="m2 17 10 5 10-5"/>
+
+                  </svg>
+
+                  <span>${feature2}</span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <a
+              href="/${currentLanguage2}/product.html?id=${product.id}"
+              class="product-show-more-btn"
+            >
+              ${productText.details}
+            </a>
+
+          </div>
 
         </div>
-      </div>
-    </article>
-        `;
-    });
 
-    // Card click events
-    document.querySelectorAll(".logo-card").forEach(card => {
+      </article>
 
-        card.addEventListener("click", () => {
+    `;
 
-            const id = card.dataset.id;
+  });
 
-            window.location.href = `product.html?id=${id}`;
-
-        });
-
-    });
 }
-
 
 
 

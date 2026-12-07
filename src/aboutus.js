@@ -269,26 +269,63 @@ function updateDesktop(progress) {
 
 let lastMobileIndex = -2;
 
+// function updateMobile(progress) {
+//   // -1 = section not pinned yet, nothing animated
+//   const index =
+//     progress < 0.2 ? -1 :
+//     progress < 0.4 ? 0  :
+//     progress < 0.6 ? 1  : 2;
+
+//   // only do work when the active card actually changes
+//   if (index === lastMobileIndex) return;
+//   lastMobileIndex = index;
+
+//   const slide = Math.max(index, 0);
+//   const width = textBox.clientWidth;
+//   companyWrapper.style.transform = `translateX(${slide * width}px)`;
+
+//   const picH = pictureBox.clientHeight;
+//   div3.style.transform = index === 2 ? `translateY(${-2 * picH}px)` : '';
+
+//   setActive(index);
+// }
+
+
+const currentLanguage3 = document.documentElement.lang || "fa";
+
+const isRTL = ["fa", "ar"].includes(currentLanguage3);
+
+
 function updateMobile(progress) {
-  // -1 = section not pinned yet, nothing animated
+
   const index =
     progress < 0.2 ? -1 :
     progress < 0.4 ? 0  :
     progress < 0.6 ? 1  : 2;
 
-  // only do work when the active card actually changes
+  // Only update when the active card changes
   if (index === lastMobileIndex) return;
+
   lastMobileIndex = index;
 
   const slide = Math.max(index, 0);
   const width = textBox.clientWidth;
-  companyWrapper.style.transform = `translateX(${slide * width}px)`;
+
+  // RTL: move right
+  // LTR: move left
+  const direction = isRTL ? 1 : -1;
+
+  companyWrapper.style.transform =
+    `translateX(${direction * slide * width}px)`;
 
   const picH = pictureBox.clientHeight;
-  div3.style.transform = index === 2 ? `translateY(${-2 * picH}px)` : '';
+
+  div3.style.transform =
+    index === 2 ? `translateY(${-2 * picH}px)` : "";
 
   setActive(index);
 }
+
 
 function onScroll() {
   progress = getSectionScrollProgress(section);
@@ -361,4 +398,3 @@ gsap.fromTo(
     }
   }
 );
-

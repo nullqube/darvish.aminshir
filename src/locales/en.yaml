@@ -1,0 +1,123 @@
+# Homepage
+meta:
+  title: Amin Shir | Gas Valve Manufacturer
+  description: Specialized gas valve manufacturing by Darvish Paya since 1952
+
+navigation:
+  home: Home
+  about: About Us
+  products: Products
+  catalog: Catalog
+  contact: Contact Us
+  language: Select Language
+  persian: Persian
+  english: English
+  arabic: Arabic
+
+hero:
+  first: Precision Down to the Smallest Details
+  sloganFirst: Precision Engineering,
+  sloganSecond: Confidence in Every Flow
+  sloganThird: Lasting Quality, Reliable Performance
+  brand: Amin Shir
+  privateCompany: Flow Control, in Your Hands
+  second: At the Heart of Design
+
+introduction:
+  desktopFirst: Darvish Paya (Amin Shir) has valuable experience in manufacturing ball valves for residential and commercial applications. Economical design and the careful selection of suitable materials and components ensure the durability and strength of our products, providing a long service life. These valves are designed to successfully meet the requirements and pass the tests specified in Iranian National Standard 4047.
+  desktopSecond: Guided by our commitment to customer satisfaction, we respond to our customers' needs and feedback by maintaining high quality, ensuring prompt delivery, and offering competitive prices. Safety and reliable quality are among the core strategic objectives of Darvish Paya (Amin Shir).
+  mobileFirst: With extensive experience in manufacturing ball valves for residential and commercial applications, Darvish Paya (Amin Shir) delivers products featuring economical designs, carefully selected materials, and long-lasting durability. Our products successfully meet the requirements and tests of Iranian National Standard 4047.
+  mobileSecond: Darvish Paya (Amin Shir) prioritizes customer satisfaction through high-quality products, timely delivery, and competitive pricing. Safety and dependable quality are also among our company's primary objectives.
+
+quality:
+  desktopTitle: Outstanding Build Quality and Premium Raw Materials
+  desktopDescription: Darvish Paya (Amin Shir) products are manufactured using standard-compliant alloys and high-quality raw materials to ensure exceptional strength and resistance to corrosion, pressure, and wear. This approach extends product life, maintains consistent performance, and gives customers confidence in everyday use.
+  mobileTitle: Quality in Every Detail
+  mobileDescription: We use standard-compliant alloys and premium raw materials in Amin Shir products to deliver durable, resistant, and reliable solutions with consistent performance.
+
+engineering:
+  desktopTitle: Precision Engineering, Easy Installation, and Smooth Operation
+  desktopDescription: The ergonomic handle design and quarter-turn mechanism enable fast, precise opening and closing without requiring excessive force. The standardized weight and dimensions of Darvish Paya (Amin Shir) products also make installation and handling easier for technicians across a wide range of projects.
+  mobileTitle: Smart Design, Easy Installation
+  mobileDescription: The ergonomic design and quarter-turn mechanism provide fast and smooth operation without requiring excessive force. Standardized dimensions and weight also make Amin Shir products easier to install.
+
+products:
+  sectionTitle: Over 70 Years of Experience
+  category: Products
+  valve: Ball Valve
+  gas: Gas
+  unplated: Unplated
+  details: View Details
+  seeMore: View More
+  productTitle: Products
+
+purpose:
+  firstTitle: Full Compliance with National and International Standards
+  firstDescription: Amin Shir is proud to hold the Iranian National Standards certification (ISIRI). This certification reflects our commitment to the quality and safety requirements established by the Institute of Standards and Industrial Research of Iran.
+  secondTitle: Exceptional Durability for Long-Lasting Performance
+  secondDescription: One of the key advantages of Amin Shir gas valves is their exceptional durability and long service life. Their high resistance to corrosion, rust, and wear sets these valves apart from many competing products.
+  thirdTitle: Competitive Pricing and Excellent Value
+  thirdDescription: Through efficient manufacturing processes and the localization of a significant portion of production, Amin Shir delivers high-quality products at competitive prices.
+
+faq:
+  title: The Amin Shir team brings together engineers and industrial specialists who draw on decades of experience and a precision-driven manufacturing approach. We are committed to delivering gas and water valves with consistent quality and high safety standards.
+  question1: What types of valves does Amin Shir manufacture?
+  answer1: Amin Shir manufactures a range of gas and water valves for residential, commercial, and industrial applications.
+  question2: Do Amin Shir products meet the required standards and certifications?
+  answer2: Yes. Amin Shir products are manufactured in accordance with recognized standards. Strict quality control processes are implemented to ensure safety, durability, and reliable performance.
+  question3: Who are Amin Shir's main customers?
+  answer3: Amin Shir's main customers include retailers, distributors, and business partners seeking standardized, reliable, and cost-effective products.
+
+footer:
+  established: Established in 1952
+  slogan: Engineering Flow;
+  sloganSecond: Confidence in Every Connection;
+  description: High-quality gas valve manufacturing, backed by engineering expertise and lasting quality
+  quickAccess: Quick Links
+  products: Products
+  gasValves: Gas Valves
+  specifications: Technical Specifications
+  standards: Standards
+  contact: Contact Us
+  factoryAddress: Factory Address
+  social: Social Media
+  copyright: All Rights Reserved 2026
+  signature: Quality Is Our Lasting Legacy
+
+contact:
+  metaTitle: Contact Us | Amin Shir
+  metaDescription: Get in touch with Darvish Paya (Amin Shir), gas valve manufacturer
+  address: |
+    After Mehrabad exit, Rudehen, Tehran, Iran
+    Postal code: 3978153811
+  description: Darvish Paya (Amin Shir), active since 1952, designs and manufactures gas valves and industrial components. Backed by decades of production experience, technical expertise, and a focus on quality and safety, the company delivers durable and reliable products for residential and industrial use.
+
+about:
+  metaTitle: About Us | Amin Shir
+  metaDescription: Learn about Darvish Paya (Amin Shir), gas valve manufacturer since 1952
+  hero:
+    label: About Us
+    title: Trust, a Legacy Since 1952
+    description: Amin Shir stands by your side, drawing on technical expertise and valuable experience to produce high-quality, reliable gas valves.
+  banner:
+    standards: Commitment to national and international standards
+    specialty: Specialized in gas valve manufacturing
+    experience: Over 70 years of experience
+    year: "1952"
+    start: Founded
+  purpose:
+    firstTitle: Over Seven Decades of Experience, a Lasting Commitment
+    firstDescription: From 1952 to today, Darvish Paya has relied on industrial experience, technical knowledge, and a commitment to quality to produce reliable gas valves.
+    secondTitle: Rooted in Experience, Moving Toward a Sustainable Future
+    secondDescription: Since 1952, Darvish Paya has drawn on technical expertise, innovation in production processes, and a dedication to quality to offer dependable, durable products for the building services and gas appliance industry.
+    thirdTitle: Quality Built on Years of Experience and Expertise
+    thirdDescription: More than seven decades of industrial activity is Darvish Paya's most valuable asset. Through experience, precise engineering, and attention to production standards, we build high-quality, safe, and reliable products.
+
+shop:
+  metaTitle: Products | Amin Shir
+  metaDescription: Browse the gas valve products of Darvish Paya (Amin Shir)
+  gas: Gas
+  water: Water
+  inch: inch
+  details: View Details
+  noProducts: No products found

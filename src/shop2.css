@@ -256,6 +256,10 @@
   direction: rtl;
 }
 
+html[lang="en"] .product-filter {
+   direction: ltr;
+}
+
 @media(max-width: 1249px) {
   .product-filter {
   width: 100%;
