@@ -121,6 +121,151 @@ const desktop = {
 }
 
 
+
+
+// // ================================
+// // LOADER CONFIG MANGER
+// // ================================
+
+
+// const loaderEl = document.getElementById('loader');
+// const loaderText = document.getElementById('loader-text');
+
+// const manager = new THREE.LoadingManager();
+
+// manager.onProgress = (url, loaded, total) => {
+//   const percent = Math.round((loaded / total) * 100);
+//   loaderText.textContent = `Loading ${percent}%`;
+// };
+
+// manager.onLoad = () => {
+//   hideLoader();
+// };
+
+// manager.onError = (url) => {
+//   console.error('Failed to load:', url);
+// };
+
+
+// function hideLoader() {
+//   const loaderScreen = document.querySelector('#loader');
+//   if (!loaderScreen) return;
+
+//   // Minimum display time (e.g., 3s) to let the shine complete at least once
+//   const minimumTime = 3000;
+//   const startTime = performance.now();
+
+//   function fadeOutLoader() {
+//     gsap.to(loaderScreen, {
+//       opacity: 0,
+//       duration: 0.6,
+//       ease: 'power2.out',
+//       onComplete: () => { loaderScreen.remove()
+//          ScrollTrigger.refresh();
+//       }
+//     });
+//   }
+
+//   const elapsed = performance.now() - startTime;
+//   if (elapsed >= minimumTime) {
+//     fadeOutLoader();
+//   } else {
+//     setTimeout(fadeOutLoader, minimumTime - elapsed);
+//   }
+// }
+
+
+// ================================
+// LOADER CONFIG MANAGER
+// ================================
+
+const loaderEl = document.getElementById("loader");
+const loaderText = document.getElementById("loader-text");
+
+const manager = new THREE.LoadingManager();
+
+let loaderProgress = { value: 0 };
+let progressTween = null;
+let loaderStartTime = performance.now();
+
+manager.onProgress = (url, loaded, total) => {
+
+  const percent = Math.round((loaded / total) * 100);
+
+  // Kill previous animation
+  if (progressTween) {
+    progressTween.kill();
+  }
+
+    console.log("Progress:", loaded, total);
+  // Animate to the new percentage
+  progressTween = gsap.to(loaderProgress, {
+    value: percent,
+    duration: 0.5,
+    ease: "power2.out",
+
+    onUpdate: () => {
+      loaderText.textContent =
+        `Loading ${Math.round(loaderProgress.value)}%`;
+    }
+  });
+};
+
+manager.onLoad = () => {
+
+  // Ensure the text reaches 100%
+  gsap.to(loaderProgress, {
+    value: 100,
+    duration: 0.5,
+    ease: "power2.out",
+
+    onUpdate: () => {
+      loaderText.textContent =
+        `Loading ${Math.round(loaderProgress.value)}%`;
+    },
+
+    onComplete: () => {
+      hideLoader();
+    }
+  });
+
+};
+
+manager.onError = (url) => {
+  console.error("Failed to load:", url);
+};
+
+
+// ================================
+// HIDE LOADER
+// ================================
+
+function hideLoader() {
+
+  if (!loaderEl) return;
+
+  const minimumTime = 3000;
+  const elapsed = performance.now() - loaderStartTime;
+  const remainingTime = Math.max(0, minimumTime - elapsed);
+
+  setTimeout(() => {
+
+    gsap.to(loaderEl, {
+      opacity: 0,
+      duration: 0.6,
+      ease: "power2.out",
+
+      onComplete: () => {
+        loaderEl.remove();
+        ScrollTrigger.refresh();
+      }
+    });
+
+  }, remainingTime);
+}
+
+
+
 // ================================
 // RESET SCROLL BEFORE PAGE REFRESH
 // ================================
@@ -349,7 +494,7 @@ scene.add(ambientLight, pointLight);
 
 
 function initRgbeLoader() {
-  new RGBELoader()
+  new RGBELoader(manager)
     .setPath("/hdris/")
     .load("studio_small_09_1k.hdr", (texture) => {
       texture.mapping = THREE.EquirectangularReflectionMapping;
@@ -396,8 +541,8 @@ function setupResize() {
 
 // Load model
 function initLoaders() {
-  loader = new GLTFLoader();
-  const dracoLoader = new DRACOLoader();
+  loader = new GLTFLoader(manager);
+  const dracoLoader = new DRACOLoader(manager);
   dracoLoader.setDecoderPath('https://www.gstatic.com/draco/v1/decoders/');
   loader.setDRACOLoader(dracoLoader);
 }
@@ -1783,32 +1928,7 @@ console.log("pointer: "+ pointer)
 
 
 
-function hideLoader() {
-  const loaderScreen = document.querySelector('#loader');
-  if (!loaderScreen) return;
 
-  // Minimum display time (e.g., 3s) to let the shine complete at least once
-  const minimumTime = 3000;
-  const startTime = performance.now();
-
-  function fadeOutLoader() {
-    gsap.to(loaderScreen, {
-      opacity: 0,
-      duration: 0.6,
-      ease: 'power2.out',
-      onComplete: () => { loaderScreen.remove()
-         ScrollTrigger.refresh();
-      }
-    });
-  }
-
-  const elapsed = performance.now() - startTime;
-  if (elapsed >= minimumTime) {
-    fadeOutLoader();
-  } else {
-    setTimeout(fadeOutLoader, minimumTime - elapsed);
-  }
-}
 
 function getModelXPosition() {
   const width = window.innerWidth;

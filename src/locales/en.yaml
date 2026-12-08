@@ -121,3 +121,55 @@ shop:
   inch: inch
   details: View Details
   noProducts: No products found
+
+
+product:
+  metaTitle: Product Details | Amin Shir
+  metaDescription: Technical specifications, parts and applications of the Darvish Paya (Amin Shir) gas ball valve
+  intro: With its engineered design and NPT inlet and outlet threads, this valve is a reliable choice for gas and pressurized fluid applications. The valve body withstands high pressures across a range of temperatures and is designed and manufactured in line with safety requirements and national standards.
+  aboutTitle: Darvish Paya (Amin Shir) valves are designed and manufactured with over seven decades of industrial experience and technical knowledge, aiming for reliable performance, high durability and ease of use. Quality raw materials, precise manufacturing and compliance with standards make these products a suitable choice for gas and building service applications.
+  table:
+    localLang: fa
+    localPartName: نام قطعه
+    localMaterial: جنس
+  partsLocal:
+    body: بدنه
+    bodyCap: کلاهک
+    ball: توپی
+    ballSeat: نشیمنگاه توپی
+    stem: ساقه
+    oRing: اورینگ
+    nut: مهره واشر دار
+    thrustWasher: واشر
+    handle: دسته
+    handleCover: روکش دسته
+  materialsLocal:
+    brass: برنج
+    brassNickelChrome: برنج با روکش نیکل و کروم
+    ptfe: تفلون
+    nbr: لاستیک
+    galvanizedSteel: آهن گالوانیزه شده
+    polyethylene: پلی اتیلن
+    pvc: پی وی سی
+  specs:
+    title: Technical Specifications
+    items:
+      - "Connection type: threaded (NPT)"
+      - "Maximum shock-free pressure at 23°C: 400 psi"
+      - "Working pressure at 80°C: 150 psi"
+      - Fully compliant with Iranian National Standard ISIRI 4047
+      - "Minimum valve temperature: -23°C"
+      - "Maximum body temperature (without sealing parts): +426°C"
+      - "Maximum sealing parts temperature: +120°C"
+      - "Inlet hydrostatic pressure resistance: 29 bar"
+      - "MOP (maximum operating pressure): 5 bar"
+      - "MOT (maximum operating temperature): 66°C"
+  description:
+    title: Product Description
+    items:
+      - With its engineered design and NPT inlet and outlet threads, this valve is a reliable choice for gas and pressurized fluid applications. The valve body withstands high pressures across a range of temperatures and is designed and manufactured in line with safety requirements and national standards.
+      - At 23°C the valve can withstand a maximum shock-free pressure of 400 psi, and at a working temperature of 80°C its allowable operating pressure is 150 psi. The product fully complies with Iranian National Standard 4047 and meets its safety, temperature and pressure requirements.
+      - The design delivers stable and reliable performance across a wide range of temperatures and pressures, making it suitable for continuous use in gas systems and industrial installations.
+  applications:
+    title: Applications
+    items: [City gas, LPG, Oil, Diesel, Compressed air]
