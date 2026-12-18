@@ -133,7 +133,7 @@ This set of fonts are used in this project under the license: (.....)
    HEADER
 ========================= */
 
-.hero-header {
+/* .hero-header {
   position: absolute;
   top: 21px;
   left: 50%;
@@ -146,7 +146,46 @@ This set of fonts are used in this project under the license: (.....)
 
   z-index: 100;
   direction: rtl;
+} */
+
+
+.hero-header {
+  position: fixed;
+  top: 21px;
+  left: 50%;
+  transform: translate(-50%, 0);
+
+  width: min(94%, 1500px);
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  z-index: 1000;
+  direction: rtl;
+
+  /* Hide/show animation */
+  transition:
+    transform 0.45s cubic-bezier(.22, 1, .36, 1),
+    opacity 0.35s ease;
+
+  will-change: transform;
 }
+
+/* Hidden when scrolling down */
+.hero-header.header-hidden {
+  transform: translate(-50%, -150%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Always visible at page top */
+.hero-header.header-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
 
 html[lang="en"] .hero-header {
   direction: ltr;
@@ -230,6 +269,8 @@ html[lang="en"] .hero-header {
 
   pointer-events: none;
 }
+
+
 
 .header-logo img {
   position: relative;
@@ -354,6 +395,21 @@ html[lang="en"] .hero-header {
   pointer-events: none;
 }
 
+@media (max-width: 600px) {
+  .header-nav::before {
+    display: none;
+  }
+
+  .header-nav::after {
+    display: none;
+  }
+
+  .header-nav {
+    background: none;
+    border: none;
+  }
+}
+
 
 
 /* NAV LINKS */
@@ -432,7 +488,8 @@ html[lang="en"] .hero-header {
 .mobile-menu-btn span {
   width: 23px;
   height: 2px;
-  background: white;
+  /* background: white; */
+  background-color: #eed397b2;
   border-radius: 10px;
 }
 

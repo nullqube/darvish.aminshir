@@ -858,7 +858,8 @@ font-size: 22px;
 /* section new */
 
 .quality-titel {
- font-size: 5rem;
+ /* font-size: 5rem; */
+ font-size: 59px;
   text-align: end;
   /* font-family: "IRANSansBold"; */
   position: fixed;
@@ -877,7 +878,8 @@ html[lang="en"] .quality-titel {
 }
 
 .pros-title {
-  font-size: 4.5rem;
+  /* font-size: 4.5rem; */
+  font-size: 59px;
   pointer-events: none;
 }
 
@@ -885,7 +887,7 @@ html[lang="en"] .quality-titel {
 
 @media screen and (max-width: 1597px) {
   .quality-titel {
- font-size: 5rem;
+ /* font-size: 5rem; */
   text-align: end;
   /* font-family: "IRANSansBold"; */
   position: fixed;
@@ -901,7 +903,7 @@ html[lang="en"] .quality-titel {
 
 @media screen and (max-width: 1248px) {
   .quality-titel {
- font-size: 4.4rem;
+ /* font-size: 4.4rem; */
   text-align: end;
   /* font-family: "IRANSansBold"; */
   position: fixed;
@@ -914,7 +916,7 @@ html[lang="en"] .quality-titel {
 }
 
 .pros-title {
-  font-size: 4.4rem;
+  /* font-size: 4.4rem; */
   pointer-events: none;
 }
 
@@ -922,7 +924,7 @@ html[lang="en"] .quality-titel {
 
 @media screen and (max-width: 1109px) {
   .quality-titel {
- font-size: 3.5rem;
+ /* font-size: 3.5rem; */
   text-align: end;
   /* font-family: "IRANSansBold"; */
   position: fixed;
@@ -935,7 +937,7 @@ html[lang="en"] .quality-titel {
 }
 
 .pros-title {
-  font-size: 3.5rem;
+  /* font-size: 3.5rem; */
   pointer-events: none;
 }
 
@@ -943,7 +945,7 @@ html[lang="en"] .quality-titel {
 
 @media screen and (max-width: 877px) {
   .quality-titel {
- font-size: 3.3rem;
+ /* font-size: 3.3rem; */
   text-align: end;
   /* font-family: "IRANSansBold"; */
   position: fixed;
@@ -956,7 +958,7 @@ html[lang="en"] .quality-titel {
 }
 
 .pros-title {
-  font-size: 3.3rem;
+  /* font-size: 3.3rem; */
   pointer-events: none;
 }
 
@@ -964,21 +966,19 @@ html[lang="en"] .quality-titel {
 
 @media screen and (max-width: 775px) {
   .quality-titel {
- font-size: 2rem;
+ font-size: 32px;
   text-align: end;
-  /* font-family: "IRANSansBold"; */
   position: fixed;
   top: 50%;
   left: 20%;
   right: 22%;
-  /* color: #ef4f00; */
   color:white;
   pointer-events: none;
   text-align: center;
 }
 
 .pros-title {
-  font-size: 1.9rem;
+  font-size: 32px;
   pointer-events: none;
 }
 
@@ -987,7 +987,6 @@ html[lang="en"] .quality-titel {
 @media screen and (max-width: 653px) {
   .quality-titel {
     position: static;
- font-size: 2rem;
   text-align: end;
   /* font-family: "IRANSansBold"; */
   /* color: #ef4f00; */
@@ -1000,7 +999,6 @@ html[lang="en"] .quality-titel {
 
 @media screen and (max-width: 577px) {
   .quality-titel {
-  font-size: 1.5rem;
   text-align: end;
   /* font-family: "IRANSansBold"; */
   /* color: #ef4f00; */
@@ -1009,16 +1007,15 @@ html[lang="en"] .quality-titel {
   text-align: center;
 }
 
-.pros-title {
+/* .pros-title {
   font-size: 1.5rem;
   pointer-events: none;
-}
+} */
 
 }
 
 @media screen and (max-width: 370px) {
   .quality-titel {
-  font-size: 1.5rem;
   text-align: end;
   /* font-family: "IRANSansBold"; */
   /* color: #ef4f00; */
@@ -1030,13 +1027,14 @@ html[lang="en"] .quality-titel {
 }
 
 .pros-text {
-  font-size: 1.3rem;
+  /* font-size: 1.3rem; */
+  font-size: 19px;
   pointer-events: none;
 }
 
 @media (max-width:775px) {
   .pros-text {
-  font-size: .9rem;
+  font-size: 16px;
   text-align: start;
   
 }
@@ -1076,13 +1074,13 @@ html[lang="en"] .product-info-container {
   }
 
   html[lang="en"] .product-info-container {
-    width: 66%;
+    width:58%;
 }
 }
 
 @media screen and (max-width: 775px) {
 .product-info-container {
-  width: 350px;
+  width: 361px;
   /* height: 38vh; */
   border-radius: 13px;
   /* margin-left: -21px; */
@@ -1171,7 +1169,8 @@ html[lang="en"] .product-info-container {
 
 
 .quality-text {
-  font-size: 1.3rem;
+  /* font-size: 1.3rem; */
+  font-size: 19px;
   position: fixed;
   top: 66%;
   left: 54%;
@@ -1184,7 +1183,7 @@ html[lang="en"] .product-info-container {
 
 @media screen and (max-width: 1597px) {
   .quality-text {
-  font-size: 1.3rem;
+  /* font-size: 1.3rem; */
   position: fixed;
   top: 66%;
   left: 54%;
@@ -1199,7 +1198,7 @@ html[lang="en"] .product-info-container {
 
 @media screen and (max-width: 1248px) {
   .quality-text {
-  font-size: 1.3rem;
+  /* font-size: 1.3rem; */
   position: fixed;
   top: 64%;
   left: 54%;
@@ -1214,7 +1213,7 @@ html[lang="en"] .product-info-container {
 
 @media screen and (max-width: 1109px) {
   .quality-text {
-  font-size: 1.1rem;
+  /* font-size: 1.1rem; */
   position: fixed;
   top: 53%;
   left: 54%;
@@ -1229,7 +1228,7 @@ html[lang="en"] .product-info-container {
 
 @media screen and (max-width: 775px) {
   .quality-text {
-  font-size: 1rem;
+  font-size: 16px;
   position: fixed;
   top: 66%;
   left: 18%;
@@ -1246,7 +1245,7 @@ html[lang="en"] .product-info-container {
 @media screen and (max-width: 653px) {
   .quality-text {
   position: static;
-  font-size: 1rem;
+  /* font-size: 1rem; */
   text-align: end;
   /* font-family: "VazirBold"; */
   color: white;
@@ -1258,7 +1257,7 @@ html[lang="en"] .product-info-container {
 
 @media screen and (max-width: 577px) {
   .quality-text {
-  font-size: .8rem;
+  /* font-size: .8rem; */
   text-align: end;
   /* font-family: "VazirBold"; */
   color: white;
@@ -1270,7 +1269,7 @@ html[lang="en"] .product-info-container {
 
 @media screen and (max-width: 370px) {
   .quality-text {
-  font-size: .8rem;
+  /* font-size: .8rem; */
   text-align: end;
   /* font-family: "VazirBold"; */
   color: white;
@@ -1313,7 +1312,7 @@ html[lang="en"] .titel-left {
    text-align: center;
     left: 1%;
     right: 59%;
-    font-size: 2.5rem;
+    font-size:32px;
     top: 66%;
     padding: 0;
 }
@@ -1330,7 +1329,7 @@ html[lang="en"] .titel-left {
    text-align: right;
     left: 0;
     right:0;
-    font-size: 1.5rem;
+    /* font-size: 1.5rem; */
     top: 10%;
 }
 
@@ -1345,7 +1344,7 @@ html[lang="en"] .titel-left {
  .titel-left {
     left: 3%;
     right:0;
-    font-size: 1.3rem;
+    /* font-size: 1.3rem; */
     top: 10%;
 }
 
@@ -1355,7 +1354,7 @@ html[lang="en"] .titel-left {
  .titel-left {
     left: 3%;
     right:0;
-    font-size: 1.1rem;
+    /* font-size: 1.1rem; */
     top: 10%;
 }
 
@@ -1380,7 +1379,7 @@ html[lang="en"] .titel-left {
 
 @media screen and (max-width: 850px) {
  .text-left {
-  font-size: 1rem;
+  /* font-size: 1rem; */
   text-align: center;
    left:59%;
    right: 6%;
@@ -1391,7 +1390,7 @@ html[lang="en"] .titel-left {
 
 @media screen and (max-width: 653px) {
  .text-left {
-  font-size: .9rem;
+  /* font-size: .9rem; */
   text-align: justify;
    width: 95%;
    margin-top: 2%;
@@ -1407,7 +1406,7 @@ html[lang="en"] .text-left {
 
 @media screen and (max-width: 493px) {
  .text-left {
-  font-size: .8rem;
+  /* font-size: .8rem; */
   text-align: justify;
    left:8%;
    right: 2%;
@@ -1418,7 +1417,7 @@ html[lang="en"] .text-left {
 
 @media screen and (max-width: 413px) {
  .text-left {
-  font-size: .8rem;
+  /* font-size: .8rem; */
  text-align: justify;
    left:8%;
    right: 2%;
@@ -2747,7 +2746,7 @@ height: 100vh;
     position: absolute;
     color: white;
     /* font-family: VAZIRBOLD; */
-    font-size: 15px;
+    font-size: 16px;
     text-align: justify;
     direction: rtl;
     opacity: 0;
@@ -2756,45 +2755,44 @@ height: 100vh;
   }
 
   html[lang="en"] .test-4-h1 {
-    font-size: 14px;
     direction: ltr;
+    font-size: 15px;
+    top: 9px;
+    text-align: left;
   }
 }
 
 @media screen and (max-width: 530px) {
-  .test-4-h1 {
+  /* .test-4-h1 {
     color: white;
-    /* font-family: VAZIRBOLD; */
+  
     font-size: 15px;
     opacity: 0;
     pointer-events: none;
-  }
+  } */
 
-   html[lang="en"] .test-4-h1 {
+   /* html[lang="en"] .test-4-h1 {
      font-size: 12px;
      top: 8%;
-  }
+  } */
 }
 
 @media screen and (max-width: 462px) {
-  .test-4-h1 {
-    /* font-family: VAZIRBOLD; */
+  /* .test-4-h1 {
     font-size: 12px;
     opacity: 0;
     pointer-events: none;
     padding: 0 5%;
-  }
+  } */
 }
 
 @media screen and (max-width: 390px) {
-  .test-4-h1 {
-
-    /* font-family: VAZIRBOLD; */
+  /* .test-4-h1 {
     font-size: 12px;
     opacity: 0;
     pointer-events: none;
     padding: 0 5%;
-  }
+  } */
 }
 
 
@@ -2833,11 +2831,11 @@ height: 100vh;
 @media screen and (max-width: 774px) {
   .test-4-h2 {
     position: static;
-    width: 90%;
+    width: 100%;
     color: white;
     /* font-family: VAZIRBOLD; */
-    font-size: 15px;
-    text-align: justify;
+    font-size: 16px;
+    text-align: right;
 
     opacity: 0;
     pointer-events: none;
@@ -2853,34 +2851,32 @@ height: 100vh;
 }
 
 @media screen and (max-width: 650px) {
-  .test-4-h2 {
+  /* .test-4-h2 {
     color: white;
-    /* font-family: VAZIRBOLD; */
     font-size: 15px;
     opacity: 0;
     pointer-events: none;
-  }
+  } */
 }
 
 @media screen and (max-width: 462px) {
-  .test-4-h2 {
+  /* .test-4-h2 {
     color: white;
-    /* font-family: VAZIRBOLD; */
     font-size: 12px;
     opacity: 0;
     pointer-events: none;
-  }
+  } */
 }
 
 @media screen and (max-width: 390px) {
-  .test-4-h2 {
+  /* .test-4-h2 {
    
 color: white;
-    /* font-family: VAZIRBOLD; */
+ 
     font-size: 12px;
     opacity: 0;
     pointer-events: none;
-  }
+  } */
 }
 
 
@@ -3035,6 +3031,10 @@ html[lang="en"] .brand-name {
   font-size: 6rem;
   top: 9%;
    font-family: "pelak";
+}
+
+html[lang="en"] .brand-name {
+  font-size: 7rem;
 }
 }
 
@@ -3301,7 +3301,7 @@ html[lang="en"] .brand-name {
       background-color: white;
       border: none;
       width: 100%;
-      text-align: left;
+      text-align: right;
       padding: 18px 20px;
       font-size: 1.4rem;
       font-weight: 500;
@@ -3317,6 +3317,7 @@ html[lang="en"] .brand-name {
 
     html[lang="en"] .faq-question {
        direction: ltr;
+       text-align: left;
     }
 
 
@@ -3394,7 +3395,7 @@ html[lang="en"] .brand-name {
       line-height: 1.6;
       color: #E30D0DD1;
       /* font-family: VazirBold; */
-  text-align: end;
+  /* text-align: end; */
   font-size: 1rem;
     }
 }
@@ -3771,6 +3772,21 @@ html[lang="en"] .brand-name {
   
 }
 
+.loader-img-wrap {
+  height: 60vh;          /* the visual height after rotation */
+  aspect-ratio: 1 / 1;   /* adjust to match your rotated shape */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loader-img {
+  /* after a 90° turn, width becomes the visual height */
+  width: 35vh;
+  height: auto;
+  rotate: -91deg;
+}
+
 .spinner {
   width: 50px;
   height: 50px;
@@ -3778,6 +3794,7 @@ html[lang="en"] .brand-name {
   border-top-color: white;
   border-radius: 50%;
   animation: spin 1s linear infinite;
+  margin-top: -174px;
 }
 
 @keyframes spin {

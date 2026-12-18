@@ -5,14 +5,14 @@
     box-sizing: border-box;
    font-family: "MixedFont";
 }
- @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap');
+
 
  /* --------- aboutus hero --------- */
 
 .aboutus-hero {
     width: 100%;
     min-height: 100vh;
-    background-image: url("/images/Technician Measuring Brass AMIN Valve.png");
+    background-image: url("/images/Technician Measuring Brass AMIN Valve.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -649,7 +649,7 @@ width: 100%;
 .div-1-inner {
 width: 75%;
   height: 90%;
-  background-image: url("/public/images/Darvish Paya Exhibition Booth.png");
+  background-image: url("/public/images/Darvish Paya Exhibition Booth.jpg");
   background-size: cover;
   position: absolute;
   z-index: 2;
@@ -659,7 +659,7 @@ width: 75%;
 .div-1-inner-2 {
 width: 75%;
 height: 90%;
-background-image: url("/public/images/Monochrome\ Darvish\ Paya\ Exhibition\ Booth.png");
+background-image: url("/public/images/Monochrome\ Darvish\ Paya\ Exhibition\ Booth.jpg");
 background-size: cover;
 position: absolute;
 

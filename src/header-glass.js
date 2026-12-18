@@ -271,3 +271,50 @@
   });
 
 })();
+
+
+
+/* =================================
+   HEADER HIDE / SHOW ON SCROLL
+================================= */
+
+const header = document.querySelector(".hero-header");
+
+let lastScrollY = window.scrollY;
+
+const scrollThreshold = 10;
+const topOffset = 100;
+
+window.addEventListener("scroll", () => {
+
+  const currentScrollY = window.scrollY;
+
+  // Always show header near the top
+  if (currentScrollY <= topOffset) {
+    header.classList.remove("header-hidden");
+    header.classList.add("header-visible");
+
+    lastScrollY = currentScrollY;
+    return;
+  }
+
+  // Ignore tiny scroll movements
+  if (Math.abs(currentScrollY - lastScrollY) < scrollThreshold) {
+    return;
+  }
+
+  // Scrolling down → hide header
+  if (currentScrollY > lastScrollY) {
+    header.classList.add("header-hidden");
+    header.classList.remove("header-visible");
+  }
+
+  // Scrolling up → show header
+  else {
+    header.classList.remove("header-hidden");
+    header.classList.add("header-visible");
+  }
+
+  lastScrollY = currentScrollY;
+
+}, { passive: true });

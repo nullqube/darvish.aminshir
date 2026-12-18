@@ -266,6 +266,7 @@ function hideLoader() {
 
 
 
+
 // ================================
 // RESET SCROLL BEFORE PAGE REFRESH
 // ================================
@@ -538,6 +539,36 @@ function setupResize() {
 
   resize(); // initial call
 }
+
+// function setupResize() {
+//   const container = document.getElementById("threejs-container");
+//   let lastWidth = 0;
+
+//   function resize(force = false) {
+//     if (!camera || !renderer) return;
+
+//     const w = window.innerWidth;
+
+//     // Height-only change = mobile address bar toggling → ignore it
+//     if (!force && w === lastWidth) return;
+//     lastWidth = w;
+
+//     // Read the size from the container, not from the window
+//     const h = container.clientHeight;
+
+//     camera.aspect = w / h;
+//     camera.updateProjectionMatrix();
+
+//     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+//     renderer.setSize(w, h);
+//     labelRenderer.setSize(w, h);
+//   }
+
+//   window.addEventListener("resize", () => resize());
+//   // Removed: window.visualViewport resize listener
+
+//   resize(true); // initial call
+// }
 
 // Load model
 function initLoaders() {

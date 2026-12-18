@@ -113,6 +113,7 @@ html[lang="en"] .footer-main {
     background: var(--red);
     /* top: -11px; */
     right: 0;
+    top: 121%;
 }
 
 .footer-links {
