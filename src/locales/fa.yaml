@@ -119,6 +119,7 @@ shop:
   gas: گاز
   water: آب
   inch: اینچ
+  allProducts: "همه محصولات"
   details: مشاهده اطلاعات
   noProducts: محصولی یافت نشد
 

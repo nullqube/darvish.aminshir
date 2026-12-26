@@ -909,6 +909,17 @@ html[dir="ltr"] .sidebar-links a:hover {
 
 /* Hide desktop dropdown on mobile */
 
+@media (max-width: 900px) {
+  .language-dropdown {
+    right: -82px;
+  }
+
+  html[lang="en"]  .language-dropdown {
+      right: -32px;
+}
+
+}
+
 @media (max-width: 800px) {
   .language-wrapper {
     display: none;

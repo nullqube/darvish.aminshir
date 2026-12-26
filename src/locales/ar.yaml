@@ -119,6 +119,7 @@ shop:
   gas: الغاز
   water: الماء
   inch: بوصة
+  allProducts: "جميع المنتجات"
   details: عرض التفاصيل
   noProducts: لم يتم العثور على منتجات
 

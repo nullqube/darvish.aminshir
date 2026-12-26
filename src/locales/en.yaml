@@ -119,6 +119,7 @@ shop:
   gas: Gas
   water: Water
   inch: inch
+  allProducts: "All Products"
   details: View Details
   noProducts: No products found
 

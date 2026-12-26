@@ -183,7 +183,7 @@ const translateY3 =
 
 //   }
 // });
-const mobileQuery = window.matchMedia('(max-width: 768px)');
+const mobileQuery = window.matchMedia('(max-width: 900px)');
 const isMobile = () => mobileQuery.matches;
 
 const items = [

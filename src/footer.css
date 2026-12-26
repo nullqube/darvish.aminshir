@@ -8,7 +8,7 @@ body {
 
     position: relative;
     width: 100%;
-    min-height: 768px;
+    /* min-height: 768px; */
     overflow: hidden;
     color: var(--white);
     background-color: #eed397b2;
@@ -93,6 +93,10 @@ html[lang="en"] .footer-main {
     position: relative;
 }
 
+html[lang="en"] .footer-column {
+     padding: 0 37px;
+}
+
 .footer-column:last-of-type {
     border-left: none;
 }
@@ -114,6 +118,10 @@ html[lang="en"] .footer-main {
     /* top: -11px; */
     right: 0;
     top: 121%;
+}
+
+html[lang="en"] .footer-heading::after {
+    left:0
 }
 
 .footer-links {

@@ -386,7 +386,7 @@ function initScene() {
 
 
 function initCamera(az, el, radius) {
-  const isMobile = window.innerWidth < 768;
+  const isMobile = window.innerWidth < 900;
   const isTablet = window.innerWidth < 1173;
   const camRadius = isMobile ? 3.5 : radius;
 
@@ -398,7 +398,6 @@ function initCamera(az, el, radius) {
   const z = camRadius * Math.cos(elevation) * Math.cos(azimuth);
 
   camera = new THREE.PerspectiveCamera(
-    // isMobile ? 55 : 45,
      isTablet ? 52 : (isMobile ? 65 : 45),
     window.innerWidth / window.innerHeight,
     0.1,
@@ -1566,7 +1565,7 @@ const translateY3 =
 
 //   }
 // });
-const mobileQuery = window.matchMedia('(max-width: 768px)');
+const mobileQuery = window.matchMedia('(max-width: 900px)');
 const isMobile = () => mobileQuery.matches;
 
 const items = [

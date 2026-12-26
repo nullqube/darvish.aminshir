@@ -1081,17 +1081,33 @@ let selectedType = "گاز";
 
 function renderProducts() {
 
-  productContainer.innerHTML = "";
+  // productContainer.innerHTML = "";
+
+  // const sortedProducts = [...products].sort((a, b) => {
+
+  //   const aScore =
+  //     (a.type === selectedType ? 2 : 0) +
+  //     (a.size === selectedSize ? 1 : 0);
+
+  //   const bScore =
+  //     (b.type === selectedType ? 2 : 0) +
+  //     (b.size === selectedSize ? 1 : 0);
+
+  //   return bScore - aScore;
+
+  // });
+
+    productContainer.innerHTML = "";
 
   const sortedProducts = [...products].sort((a, b) => {
 
     const aScore =
       (a.type === selectedType ? 2 : 0) +
-      (a.size === selectedSize ? 1 : 0);
+      (selectedSize === "all" || a.size === selectedSize ? 1 : 0);
 
     const bScore =
       (b.type === selectedType ? 2 : 0) +
-      (b.size === selectedSize ? 1 : 0);
+      (selectedSize === "all" || b.size === selectedSize ? 1 : 0);
 
     return bScore - aScore;
 
@@ -1100,7 +1116,9 @@ function renderProducts() {
   sortedProducts.forEach(product => {
 
     const matchesType = product.type === selectedType;
-    const matchesSize = product.size === selectedSize;
+    // const matchesSize = product.size === selectedSize;
+     const matchesSize =
+      selectedSize === "all" || product.size === selectedSize;
 
     const isMatch = matchesType && matchesSize;
 
@@ -1206,25 +1224,43 @@ function renderProducts() {
 
 
 
+// document.querySelectorAll("[data-size]")
+// .forEach(button => {
+
+//     button.addEventListener("click",()=>{
+
+//         document
+//         .querySelectorAll("[data-size]")
+//         .forEach(btn=>btn.classList.remove("active"));
+
+
+//         button.classList.add("active");
+
+
+//         selectedSize = button.dataset.size;
+
+
+//         renderProducts();
+
+//     });
+
+// });
+
 document.querySelectorAll("[data-size]")
 .forEach(button => {
 
-    button.addEventListener("click",()=>{
+  button.addEventListener("click", () => {
 
-        document
-        .querySelectorAll("[data-size]")
-        .forEach(btn=>btn.classList.remove("active"));
+    document.querySelectorAll("[data-size]")
+      .forEach(btn => btn.classList.remove("active"));
 
+    button.classList.add("active");
 
-        button.classList.add("active");
+    selectedSize = button.dataset.size;
 
+    renderProducts();
 
-        selectedSize = button.dataset.size;
-
-
-        renderProducts();
-
-    });
+  });
 
 });
 
@@ -1257,77 +1293,124 @@ document.querySelectorAll("[data-type]")
 
 });
 
-function updateSizes(){
+// function updateSizes(){
 
-    const sizeButtons =
-    document.querySelectorAll(".size-item");
+//     const sizeButtons =
+//     document.querySelectorAll(".size-item");
 
 
-    sizeButtons.forEach(button=>{
+//     sizeButtons.forEach(button=>{
+
+//         const size = button.dataset.size;
+
+
+//         const exists = products.some(product => {
+
+//             return (
+//                 product.type === selectedType &&
+//                 product.size === size
+//             );
+
+//         });
+
+
+//         if(exists){
+
+//             button.style.display = "block";
+
+//         }else{
+
+//             button.style.display = "none";
+
+//         }
+
+
+//     });
+
+
+//     // select first available size
+
+//     const firstVisible =
+//     [...sizeButtons]
+//     .find(button => button.style.display !== "none");
+
+
+//     if(firstVisible){
+
+//         sizeButtons.forEach(btn =>
+//             btn.classList.remove("active")
+//         );
+
+
+//         // firstVisible.classList.add("active");
+
+//         // selectedSize = firstVisible.dataset.size;
+//         const visibleButtons = [...sizeButtons].filter(
+//   btn => btn.style.display !== "none"
+// );
+
+// const firstIndex = sizeButtons
+//   ? [...sizeButtons].indexOf(firstVisible)
+//   : 0;
+
+// // reset switcher circle
+// const sizeSwitcher = firstVisible.closest(".switcher");
+
+// if (sizeSwitcher && sizeSwitcher.activate) {
+//   sizeSwitcher.activate(firstIndex);
+// }
+
+// selectedSize = firstVisible.dataset.size;
+
+//     }
+
+// }
+
+
+function updateSizes() {
+
+    const sizeButtons = document.querySelectorAll(".size-item");
+
+    // Show or hide sizes based on selected product type
+    sizeButtons.forEach(button => {
 
         const size = button.dataset.size;
 
+        const exists = products.some(product =>
+            product.type === selectedType &&
+            product.size === size
+        );
 
-        const exists = products.some(product => {
-
-            return (
-                product.type === selectedType &&
-                product.size === size
-            );
-
-        });
-
-
-        if(exists){
-
-            button.style.display = "block";
-
-        }else{
-
-            button.style.display = "none";
-
-        }
-
+        button.style.display = exists ? "block" : "none";
 
     });
 
+    // Keep All Products visible
+    const allButton = document.querySelector('[data-size="all"]');
 
-    // select first available size
-
-    const firstVisible =
-    [...sizeButtons]
-    .find(button => button.style.display !== "none");
-
-
-    if(firstVisible){
-
-        sizeButtons.forEach(btn =>
-            btn.classList.remove("active")
-        );
-
-
-        // firstVisible.classList.add("active");
-
-        // selectedSize = firstVisible.dataset.size;
-        const visibleButtons = [...sizeButtons].filter(
-  btn => btn.style.display !== "none"
-);
-
-const firstIndex = sizeButtons
-  ? [...sizeButtons].indexOf(firstVisible)
-  : 0;
-
-// reset switcher circle
-const sizeSwitcher = firstVisible.closest(".switcher");
-
-if (sizeSwitcher && sizeSwitcher.activate) {
-  sizeSwitcher.activate(firstIndex);
-}
-
-selectedSize = firstVisible.dataset.size;
-
+    if (allButton) {
+        allButton.style.display = "block";
     }
 
+    // Select All Products by default
+    if (allButton) {
+
+        document.querySelectorAll("[data-size]")
+            .forEach(btn => btn.classList.remove("active"));
+
+        allButton.classList.add("active");
+
+        // Update the switcher circle position
+        const sizeSwitcher = allButton.closest(".switcher");
+
+        if (sizeSwitcher && sizeSwitcher.activate) {
+            sizeSwitcher.activate(0);
+        }
+
+        selectedSize = "all";
+    }
+
+    renderProducts();
 }
 
 
