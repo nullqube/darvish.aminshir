@@ -972,6 +972,14 @@ right.addEventListener("click",()=>{
 
 const productContainer = document.getElementById("productContainer");
 
+const showMoreBtn = document.getElementById("showMoreBtn");
+
+// Number of products displayed initially
+const productsPerLoad = 9;
+
+// Current number of visible products
+let visibleProductsCount = productsPerLoad;
+
 let selectedSize = "3/8inch";
 let selectedType = "گاز";
 
@@ -1113,7 +1121,7 @@ function renderProducts() {
 
   });
 
-  sortedProducts.forEach(product => {
+  sortedProducts.slice(0, visibleProductsCount).forEach(product => {
 
     const matchesType = product.type === selectedType;
     // const matchesSize = product.size === selectedSize;
@@ -1220,7 +1228,28 @@ function renderProducts() {
 
   });
 
+  // Show or hide the Show More button
+if (showMoreBtn) {
+
+    const hasMoreProducts =
+        sortedProducts.length > visibleProductsCount;
+
+    showMoreBtn.style.display =
+        hasMoreProducts ? "inline-flex" : "none";
+
 }
+
+}
+
+// ----- show or hide product more btn ----
+
+showMoreBtn.addEventListener("click", () => {
+
+    visibleProductsCount += productsPerLoad;
+
+    renderProducts();
+
+});
 
 
 
@@ -1258,6 +1287,8 @@ document.querySelectorAll("[data-size]")
 
     selectedSize = button.dataset.size;
 
+    visibleProductsCount = productsPerLoad;
+
     renderProducts();
 
   });
@@ -1283,7 +1314,8 @@ document.querySelectorAll("[data-type]")
 
 
         selectedType = button.dataset.type;
-
+        
+        visibleProductsCount = productsPerLoad;
 
         updateSizes();
 

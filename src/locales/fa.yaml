@@ -122,6 +122,7 @@ shop:
   allProducts: "همه محصولات"
   details: مشاهده اطلاعات
   noProducts: محصولی یافت نشد
+  showMore: "نمایش بیشتر"
 
 product:
   metaTitle: مشخصات محصول | امین شیر

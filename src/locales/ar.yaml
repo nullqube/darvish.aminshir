@@ -122,6 +122,7 @@ shop:
   allProducts: "جميع المنتجات"
   details: عرض التفاصيل
   noProducts: لم يتم العثور على منتجات
+  showMore: "عرض المزيد"
 
 
 product:

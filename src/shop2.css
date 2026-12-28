@@ -686,3 +686,38 @@ html[lang="en"] .number {
     z-index: -1;
     opacity: 0;
 }
+
+
+
+
+
+.show-more-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 60px auto;
+}
+
+.show-more-btn {
+    display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 248px;
+  padding: 13px;
+  background: #f1262e;
+  color: #fff;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 14px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.show-more-btn:hover {
+    background: #bca568;
+    color: #111;
+    transform: translateY(-3px);
+}

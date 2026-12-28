@@ -252,23 +252,62 @@
   });
 
   // Save selected language before navigation
-  languageDropdown?.querySelectorAll(".language-option").forEach(option => {
+  // languageDropdown?.querySelectorAll(".language-option").forEach(option => {
 
-    option.addEventListener("click", () => {
+  //   option.addEventListener("click", () => {
 
-      const language = option.querySelector("span:last-child")?.textContent
-        .trim()
-        .toLowerCase();
+  //     const language = option.querySelector("span:last-child")?.textContent
+  //       .trim()
+  //       .toLowerCase();
 
-      if (supportedLanguages.includes(language)) {
+  //     if (supportedLanguages.includes(language)) {
+  //       localStorage.setItem(storageKey, language);
+  //     }
+
+  //     toggleSidebar(false);
+
+  //   });
+
+  // });
+
+  // Language switching + preserve query parameters
+document.querySelectorAll(".language-option").forEach(option => {
+
+    option.addEventListener("click", (e) => {
+
+        e.preventDefault();
+
+        const language = option.querySelector("span:last-child")
+            ?.textContent.trim().toLowerCase();
+
+        if (!supportedLanguages.includes(language)) return;
+
+        // Save selected language
         localStorage.setItem(storageKey, language);
-      }
 
-      toggleSidebar(false);
+        // Get the target language URL
+        const targetUrl = new URL(
+            option.href,
+            window.location.origin
+        );
+
+        // Preserve current query parameters
+        targetUrl.search = window.location.search;
+
+        // Preserve hash if present
+        targetUrl.hash = window.location.hash;
+
+        // Close menus
+        toggleSidebar(false);
+        languageWrapper?.classList.remove("open");
+        languageBtn?.setAttribute("aria-expanded", "false");
+
+        // Navigate
+        window.location.href = targetUrl.href;
 
     });
 
-  });
+});
 
 })();
 

@@ -122,6 +122,7 @@ shop:
   allProducts: "All Products"
   details: View Details
   noProducts: No products found
+  showMore: "Show More"
 
 
 product:
