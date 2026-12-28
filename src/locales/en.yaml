@@ -123,6 +123,8 @@ shop:
   details: View Details
   noProducts: No products found
   showMore: "Show More"
+  showFilters: "Show Filters"
+  hideFilters: "Hide Filters"
 
 
 product:

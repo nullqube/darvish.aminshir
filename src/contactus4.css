@@ -149,9 +149,9 @@ stroke: #f1262e80;
 }
 
 .social-links a:hover {
-  color: #fff;
-  background: #eed397;
-  border-color: #eed397;
+  color: #bca568;
+  background: white;
+  border-color: white;
   transform: translateY(-4px);
 }
 
@@ -173,10 +173,10 @@ stroke: #f1262e80;
 
 .contact-us-title {
   width: 64%;
-  margin-top: 4%;
-  margin-right: 3%;
-  font-size: 24px;
-  color: white;
+    margin-top: 12%;
+    margin-right: 3%;
+    font-size: 19px;
+    color: #fff;
 }
 
 .map-wrapper {

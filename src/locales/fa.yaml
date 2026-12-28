@@ -123,6 +123,8 @@ shop:
   details: مشاهده اطلاعات
   noProducts: محصولی یافت نشد
   showMore: "نمایش بیشتر"
+  showFilters: "نمایش فیلترها"
+  hideFilters: "مخفی کردن فیلترها"
 
 product:
   metaTitle: مشخصات محصول | امین شیر

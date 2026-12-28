@@ -123,6 +123,8 @@ shop:
   details: عرض التفاصيل
   noProducts: لم يتم العثور على منتجات
   showMore: "عرض المزيد"
+  showFilters: "عرض الفلاتر"
+  hideFilters: "إخفاء الفلاتر"
 
 
 product:

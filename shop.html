@@ -205,6 +205,19 @@
 </div>
     </div>
 
+      <!-- Mobile Filter Toggle -->
+   <button
+    type="button"
+    id="filterToggle"
+    class="filter-toggle"
+    aria-expanded="false"
+    aria-controls="productFilter">
+
+    <span class="show-filter">@@t:shop.showFilters@@</span>
+    <span class="hide-filter">@@t:shop.hideFilters@@</span>
+
+</button>
+
 
 
     <div class="product-container logo-grid" id="productContainer"></div>
@@ -399,7 +412,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     const elements = document.querySelectorAll(
-        ".gold-ornament, .product-filter"
+        ".gold-ornament, .product-filter,.filter-toggle"
     );
 
     const footer = document.querySelector(".amin-footer");

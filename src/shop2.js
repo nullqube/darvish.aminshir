@@ -1454,6 +1454,21 @@ updateSizes();
 
 
 
+const filterToggle = document.getElementById("filterToggle");
+const productFilter = document.querySelector(".product-filter");
+
+filterToggle.addEventListener("click", () => {
+
+    const isOpen = productFilter.classList.toggle("visible");
+
+    productFilter.classList.toggle("hide", !isOpen);
+
+    filterToggle.classList.toggle("active", isOpen);
+
+    filterToggle.setAttribute("aria-expanded", isOpen);
+
+});
+
 
 
 

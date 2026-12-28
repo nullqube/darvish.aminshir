@@ -158,7 +158,7 @@
 
   height:42px;
 
-  border-radius:14px;
+  border-radius:7px;
 
   background:  #f1262e;
 
@@ -284,12 +284,11 @@
 
 }
 
-@media (max-width:900px) {
+@media (max-width: 1200px) {
 
   .tabs  {
   backdrop-filter: none;
   background: none;
-  justify-content: center;
   }
   .type-switcher {
    width: 100%;

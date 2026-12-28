@@ -446,7 +446,7 @@ html, body {
     grid-template-columns: 1fr 1fr;
     background: white;
     border: 1px solid #dedede;
-    border-radius: 12px;
+    border-radius: 7px;
     overflow: hidden;
   }
 
@@ -532,6 +532,7 @@ html, body {
 
 .product-pic-container {
   width: 50%;
+  overflow: hidden;
 }
 
 @media (max-width: 1301px){
